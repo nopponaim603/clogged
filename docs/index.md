@@ -2,7 +2,7 @@
 
 **Project:** clogged
 **Status:** Active | **Current Sprint:** [Sprint 01 — Prototype](./agile/sprint-backlogs/sprint-01.md)
-**Last Updated:** 2026-11-25 | **Knowledge Hub:** [Project Wiki](./wiki/wiki.md)
+**Last Updated:** 2026-11-30 | **Knowledge Hub:** [Project Wiki](./wiki/wiki.md)
 
 > ⚠️ GDD อัปเดตเป็น **v2.0 (Unity V2)** — อ้างอิงระบบจริงใน `Unity-Projects/Assets/V2/` ดู [Design Evolution](./gdd/00-concept.md#5-design-evolution) · GDD v1.0 ของ Web Prototype ย้ายไป [archive](./wiki/archive/gdd-v1-prototype/README.md)
 
@@ -44,6 +44,7 @@
 
 ## 📚 Resources & Guidelines
 - [Project Wiki](./wiki/wiki.md) - Central knowledge hub and logs
+- [Unity Script Reverse Engineering](./wiki/reverse-engineering/README.md) - Script map, call sites, scene/prefab bindings และ AgentScripts dependencies
 - [Testing Guidelines](./wiki/guidelines/system-test-guideline.md)
 - [Documentation Changelog](./changelog.md)
 

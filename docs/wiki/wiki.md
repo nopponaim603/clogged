@@ -1,6 +1,6 @@
 # 🌐 clogged — Knowledge Wiki
 
-**Last Updated:** 2026-08-07 | **Maintained by:** ทีม clogged
+**Last Updated:** 2026-11-30 | **Maintained by:** ทีม clogged
 
 ## 🎯 Quick Access
 - **Concept & Architecture:** [GDD Concept](../gdd/00-concept.md)
@@ -15,6 +15,7 @@
 
 ### 📚 Development
 - [Google Drive Resource Index](google-drive-index.md) — รวม link ทุกเอกสาร Google Drive ของโปรเจกต์ (Draft, GDD, Core Loop, Drive Folders)
+- [Unity Script Reverse Engineering](reverse-engineering/README.md) — Script map, scene/prefab call sites และความสัมพันธ์ระหว่าง `Assets` กับ `AgentScripts`
 - (ว่าง — เพิ่ม setup guide สำหรับ `prototype_resource_game/` ที่นี่ เมื่อ onboarding สมาชิกใหม่)
 
 ### 📐 Guidelines
