@@ -1,11 +1,13 @@
 # User Story: US-V2-FACTORY-01 - ระบบโรงงานและ UI โรงงาน (Base Work)
 
-**Status:** ✅ Done (2026-10-28)
-**Epic:** [Product Backlog](../01-product-backlog.md) · [V2 Task Overview](V2-TASK-OVERVIEW.md)
+**Status:** 📦 Archived, partially implemented, pending verification
+**Epic:** [Product Backlog](../../01-product-backlog.md) · [V2 Task Overview](V2-TASK-OVERVIEW.md)
 **Owner:** Dev A — _TBD_ (กลุ่ม 1)
 **Estimate:** L
 
-> 🔄 **UI ถูก supersede:** F3 (Factory Panel UI) ถูกแทนด้วย **Skill Trigger** ใน [UI Layout Redesign Spec](../../software/07-unity-v2-ui-layout-redesign.md) (2026-10-27) — ส่วน F1 (event), F2 (recipe data) ยังใช้ได้ตามเดิม
+> Archived on 2026-12-03 because the story still contains unchecked criteria and tasks. Completed implementation stays in the repository. The remaining work must be reopened as new, current stories before development resumes.
+
+> 🔄 **UI ถูก supersede:** F3 (Factory Panel UI) ถูกแทนด้วย **Skill Trigger** ใน [UI Layout Redesign Spec](../../../software/07-unity-v2-ui-layout-redesign.md) (2026-10-27) — ส่วน F1 (event), F2 (recipe data) ยังใช้ได้ตามเดิม
 > ✅ **ผลจริง (2026-10-28):** F1 (BaseWorkController.OnBaseWorkCompleted + overload useMedicine) และ F3 (SkillTriggerPanel + SkillFlowController) เสร็จแล้ว, subtree BaseWorkPanel ถูกลบออกจาก Core.unity — เหลือเฉพาะ F2 (recipe data แยกเป็น ScriptableObject) ที่ยังไม่ทำ
 
 ---
@@ -15,7 +17,7 @@
 **ฉันต้องการ** ใช้โรงงานในฐาน (ครัว, ห้องพยาบาล, Workshop) ผ่านหน้าจอที่เห็นชัดว่าต้องจ่ายอะไรและจะได้อะไร
 **เพื่อให้** ตัดสินใจได้เร็วว่าจะใช้ AP ที่เหลือของแต่ละคนผลิตอาหาร/ยา หรือรักษาเพื่อนอย่างไร
 
-**สถานะปัจจุบัน (2026-10-28):** ตรรกะครบใน `BaseWorkController` (ดู [GDD §5](../../gdd/01-mechanics.md#5-base-work--งานในฐาน)) และ UI เป็น **`SkillTriggerPanel` + `SkillFlowController`** แล้ว (Cook/Craft เป็น counter, Heal เป็น single-shot + toggle MED/AP) — เหลือแค่ F2 ที่ยังไม่ทำ: ตัวเลขยังฝังเป็น `[SerializeField]` ไม่ได้ย้ายไป recipe asset
+**สถานะปัจจุบัน (2026-10-28):** ตรรกะครบใน `BaseWorkController` (ดู [GDD §5](../../../gdd/01-mechanics.md#5-base-work--งานในฐาน)) และ UI เป็น **`SkillTriggerPanel` + `SkillFlowController`** แล้ว (Cook/Craft เป็น counter, Heal เป็น single-shot + toggle MED/AP) — เหลือแค่ F2 ที่ยังไม่ทำ: ตัวเลขยังฝังเป็น `[SerializeField]` ไม่ได้ย้ายไป recipe asset
 
 ---
 
@@ -46,9 +48,9 @@
 | `Assets/V2/Prefabs/UI/SkillTriggerPanel.prefab` | prefab ของ panel โรงงาน (แทน `Prefabs/Factory/`) |
 
 ### เอกสาร
-- [GDD §5 Base Work](../../gdd/01-mechanics.md#5-base-work--งานในฐาน), [§9 Tunable Values](../../gdd/01-mechanics.md#9-tunable-values--ตัวเลขที่ปรับได้)
-- [System Design — BaseWorkController, §4.2](../../software/04-unity-system-design.md)
-- [Scene Hierarchy §3.3 `SkillTriggerPanel`](../../software/06-unity-core-scene-hierarchy.md#33-การอ้างอิงใน-inspector-ของ-ui-script) · [UI Layout Redesign §7.10](../../software/07-unity-v2-ui-layout-redesign.md)
+- [GDD §5 Base Work](../../../gdd/01-mechanics.md#5-base-work--งานในฐาน), [§9 Tunable Values](../../../gdd/01-mechanics.md#9-tunable-values--ตัวเลขที่ปรับได้)
+- [System Design — BaseWorkController, §4.2](../../../software/04-unity-system-design.md)
+- [Scene Hierarchy §3.3 `SkillTriggerPanel`](../../../software/06-unity-core-scene-hierarchy.md#33-การอ้างอิงใน-inspector-ของ-ui-script) · [UI Layout Redesign §7.10](../../../software/07-unity-v2-ui-layout-redesign.md)
 
 ---
 
@@ -82,7 +84,7 @@
 ---
 
 ## ✅ Acceptance Criteria
-1. [ ] ทำ Cook / Heal / Craft ผ่าน `FactoryPanel` ได้ครบ ผลลัพธ์ตรงกับ [GDD §5](../../gdd/01-mechanics.md#5-base-work--งานในฐาน)
+1. [ ] ทำ Cook / Heal / Craft ผ่าน `FactoryPanel` ได้ครบ ผลลัพธ์ตรงกับ [GDD §5](../../../gdd/01-mechanics.md#5-base-work--งานในฐาน)
 2. [ ] เปลี่ยนตัวเลขใน recipe asset แล้ว UI และผลลัพธ์เปลี่ยนตาม โดยไม่แก้โค้ด
 3. [ ] ผู้เล่นเห็นต้นทุน + ผลผลิต + จำนวนรอบสูงสุดก่อนกด Confirm และเห็นเหตุผลเมื่อกดไม่ได้
 4. [ ] `OnBaseWorkCompleted` ยิงทุกครั้ง และกลุ่ม 2 ต่อเสียง/effect ได้
@@ -97,8 +99,9 @@
 - **ห้ามแก้:** `DayManager`, `GatherMapController`, object อื่นใน `Canvas`
 
 ## 📝 Docs to Update
-- [gdd/01-mechanics.md §5, §9](../../gdd/01-mechanics.md) · [software/04 BaseWorkController, §4.2](../../software/04-unity-system-design.md) · [software/05](../../software/05-unity-class-diagram.md) (FacilityRecipe) · [software/06](../../software/06-unity-core-scene-hierarchy.md) (BaseWorkPanel → FactoryPanel)
+- [gdd/01-mechanics.md §5, §9](../../../gdd/01-mechanics.md) · [software/04 BaseWorkController, §4.2](../../../software/04-unity-system-design.md) · [software/05](../../../software/05-unity-class-diagram.md) (FacilityRecipe) · [software/06](../../../software/06-unity-core-scene-hierarchy.md) (BaseWorkPanel → FactoryPanel)
 
 ## 🔗 Related Files
 - [V2 Task Overview](V2-TASK-OVERVIEW.md)
 - [US-V2-SCENE-01](US-V2-SCENE-01.md) · [US-V2-UI-01](US-V2-UI-01.md)
+

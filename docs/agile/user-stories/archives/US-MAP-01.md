@@ -1,7 +1,7 @@
 # User Story: US-MAP-01 - Dynamic Map Generation & Difficulty Scaling
 
-**Status:** 🏗️ In-Progress
-**Epic:** [Product Backlog](../01-product-backlog.md)
+**Status:** 📦 Archived, unfinished, superseded by Unity V2 fixed-zone map rules
+**Epic:** [Product Backlog](../../01-product-backlog.md)
 **Owner:** ทีม clogged
 
 ---
@@ -28,6 +28,6 @@
 ---
 
 ## 🔗 Related Files
-- Backlog: [Product Backlog](../01-product-backlog.md)
-- GDD: [Concept — Game Loop](../../wiki/archive/gdd-v1-prototype/00-concept.md#2-game-loop)
-- Mechanics: [Core Mechanics — Map Generation](../../gdd/01-mechanics.md)
+- Backlog: [Product Backlog](../../01-product-backlog.md)
+- GDD: [Concept — Game Loop](../../../wiki/archive/gdd-v1-prototype/00-concept.md#2-game-loop)
+- Mechanics: [Core Mechanics](../../../gdd/01-mechanics.md)

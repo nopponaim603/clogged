@@ -1,7 +1,7 @@
 # User Story: US-TIME-02 - Day Cycle Bug Fix & Clean State Reset
 
-**Status:** 🟢 DONE
-**Epic:** [Product Backlog](../01-product-backlog.md)
+**Status:** ✅ Done, archived 2026-12-03
+**Epic:** [Product Backlog](../../01-product-backlog.md)
 **Owner:** ทีม clogged
 
 ---
@@ -29,6 +29,6 @@
 ---
 
 ## 🔗 Related Files
-- Backlog: [Product Backlog](../01-product-backlog.md)
-- GDD: [Concept — Game Loop](../../wiki/archive/gdd-v1-prototype/00-concept.md#2-game-loop)
-- Software: [System Design — TimeSystem](../../software/01-system-design.md)
+- Backlog: [Product Backlog](../../01-product-backlog.md)
+- GDD: [Concept — Game Loop](../../../wiki/archive/gdd-v1-prototype/00-concept.md#2-game-loop)
+- Software: [System Design — TimeSystem](../../../software/01-system-design.md)

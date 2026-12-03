@@ -1,7 +1,7 @@
 # User Story: US-BASE-02 - Night Phase Base Defense & Escalation
 
-**Status:** 🟢 DONE
-**Epic:** [Product Backlog](../01-product-backlog.md)
+**Status:** ✅ Done, archived 2026-12-03
+**Epic:** [Product Backlog](../../01-product-backlog.md)
 **Owner:** ทีม clogged
 
 ---
@@ -28,6 +28,6 @@
 ---
 
 ## 🔗 Related Files
-- Backlog: [Product Backlog](../01-product-backlog.md)
-- GDD: [Concept — Game Loop](../../wiki/archive/gdd-v1-prototype/00-concept.md#2-game-loop)
-- Mechanics: [Core Mechanics — Night Phase](../../gdd/01-mechanics.md)
+- Backlog: [Product Backlog](../../01-product-backlog.md)
+- GDD: [Concept — Game Loop](../../../wiki/archive/gdd-v1-prototype/00-concept.md#2-game-loop)
+- Mechanics: [Core Mechanics — Night Phase](../../../gdd/01-mechanics.md)

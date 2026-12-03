@@ -1,12 +1,14 @@
 # User Story: US-V2-UI-01 - ระบบการแสดง UI หลักของเกม
 
-**Status:** ✅ Done (2026-10-28)
-**Epic:** [Product Backlog](../01-product-backlog.md) · [V2 Task Overview](V2-TASK-OVERVIEW.md)
+**Status:** 📦 Archived, partially implemented, pending verification
+**Epic:** [Product Backlog](../../01-product-backlog.md) · [V2 Task Overview](V2-TASK-OVERVIEW.md)
 **Owner:** Dev C — _TBD_ (กลุ่ม 3)
 **Estimate:** L
 
-> 🔄 **Layout ถูก supersede:** ตำแหน่ง/องค์ประกอบ UI ให้ยึด [UI Layout Redesign Spec](../../software/07-unity-v2-ui-layout-redesign.md) (2026-10-27) — สเปกนี้ยังใช้ได้ในส่วนข้อมูล/พฤติกรรม (UnitCard, Feed, odds, RunEnd)
-> ✅ **ผลจริง (2026-10-28):** งาน UI หลักของ story นี้เสร็จผ่าน redesign P0–P5 แล้ว — Canvas/CharCard → CharacterHandPanel, TestDispatch → GatherUI + DispatchActionPanel, MessageUi → LogPanel + WarningView, EndDay button → คลิก DayFrame. ส่วน Prefabs/UI/DispatchPanel.prefab และ GatherResultPanel.prefab ใน task list ถูกแทนด้วย prefab ชุดใหม่ (CharacterHandPanel, DispatchActionPanel, LogPanel, SkillTriggerPanel) — ดู [§7.10](../../software/07-unity-v2-ui-layout-redesign.md)
+> Archived on 2026-12-03 because the story still contains unchecked criteria and tasks. Keep completed UI work, but reopen each remaining item as a new story with fresh evidence.
+
+> 🔄 **Layout ถูก supersede:** ตำแหน่ง/องค์ประกอบ UI ให้ยึด [UI Layout Redesign Spec](../../../software/07-unity-v2-ui-layout-redesign.md) (2026-10-27) — สเปกนี้ยังใช้ได้ในส่วนข้อมูล/พฤติกรรม (UnitCard, Feed, odds, RunEnd)
+> ✅ **ผลจริง (2026-10-28):** งาน UI หลักของ story นี้เสร็จผ่าน redesign P0–P5 แล้ว — Canvas/CharCard → CharacterHandPanel, TestDispatch → GatherUI + DispatchActionPanel, MessageUi → LogPanel + WarningView, EndDay button → คลิก DayFrame. ส่วน Prefabs/UI/DispatchPanel.prefab และ GatherResultPanel.prefab ใน task list ถูกแทนด้วย prefab ชุดใหม่ (CharacterHandPanel, DispatchActionPanel, LogPanel, SkillTriggerPanel) — ดู [§7.10](../../../software/07-unity-v2-ui-layout-redesign.md)
 
 ---
 
@@ -55,10 +57,10 @@
 | `Assets/V2/Prefabs/UI/` | สร้างแล้ว: `CharacterHandPanel`, `DispatchActionPanel`, `LogPanel`, `SkillTriggerPanel` · ยังไม่ทำ: UnitCard (C6), GatherResultPanel, RunEndPanel |
 
 ### เอกสาร
-- [GDD §2 Unit, §3 Day, §4.3–4.5 odds, §6 Starvation, §7 Core Item](../../gdd/01-mechanics.md)
-- [Art Direction §2 Color, §4 Layout](../../gdd/03-art-direction.md)
-- [System Design — UI Layer, §4.3, §6 Known Gaps](../../software/04-unity-system-design.md)
-- [Scene Hierarchy §3.2–3.3](../../software/06-unity-core-scene-hierarchy.md)
+- [GDD §2 Unit, §3 Day, §4.3–4.5 odds, §6 Starvation, §7 Core Item](../../../gdd/01-mechanics.md)
+- [Art Direction §2 Color, §4 Layout](../../../gdd/03-art-direction.md)
+- [System Design — UI Layer, §4.3, §6 Known Gaps](../../../software/04-unity-system-design.md)
+- [Scene Hierarchy §3.2–3.3](../../../software/06-unity-core-scene-hierarchy.md)
 
 ---
 
@@ -76,7 +78,7 @@
 ### U2 — Panel ส่งสำรวจ + odds preview (M)
 - [x] ~~`Prefabs/UI/DispatchPanel.prefab`~~ → แทนด้วย `DispatchActionPanel.prefab` + `CharacterHandPanel.prefab` (การ์ดสร้างจาก `UnitManager.Units` ตอน runtime แล้ว) — 2026-10-27
 - [ ] เมื่อเลือกถ้ำ (C2 `OnNodeSelected`) แสดงระดับ, AP ต่อคน, ของหลัก, bonus pool
-- [ ] เมื่อเลือกยูนิต แสดง **Success Value และ % ของ 4 tier** (คำนวณด้วย `GatherResolver.ComputeSuccessValue` + กติกาใน [GDD §4.4](../../gdd/01-mechanics.md#44-การทอย-1d100-roll-under-และระดับผล)) พร้อมเตือนเมื่อ SV < 50 ที่ถ้ำ Hard (Fumble 5% = เสี่ยงเสียยูนิต)
+- [ ] เมื่อเลือกยูนิต แสดง **Success Value และ % ของ 4 tier** (คำนวณด้วย `GatherResolver.ComputeSuccessValue` + กติกาใน [GDD §4.4](../../../gdd/01-mechanics.md#44-การทอย-1d100-roll-under-และระดับผล)) พร้อมเตือนเมื่อ SV < 50 ที่ถ้ำ Hard (Fumble 5% = เสี่ยงเสียยูนิต)
 - [x] สูงสุด 2 คน, เหตุผลจาก `CanDispatch` แสดงผ่าน `WarningView` + log, **ไม่มี "ระหว่างทริป"** ให้ปิดปุ่มแล้ว
 - [x] ลบของเดิมออกจาก scene แล้ว (2026-10-28) — `TestDispatch` ถูกเปลี่ยนชื่อเป็น `GatherUI` และ toggle/`MessageUi`/`Dispatch` เดิมถูกลบ
 
@@ -91,7 +93,7 @@
 
 ## ✅ Acceptance Criteria
 1. [ ] การ์ดยูนิตแสดง AP, สถานะ, ความหิว, trait ครบ และให้อาหารลด stack ได้จากการ์ด (1 Food, 1 ครั้ง/คน/วัน)
-2. [ ] ก่อนกด Dispatch ผู้เล่นเห็น % ของทั้ง 4 tier ซึ่งตรงกับตารางใน [GDD §4.5](../../gdd/01-mechanics.md#45-ตารางโอกาสตัวอย่าง-ทีมยังไม่มี-trait)
+2. [ ] ก่อนกด Dispatch ผู้เล่นเห็น % ของทั้ง 4 tier ซึ่งตรงกับตารางใน [GDD §4.5](../../../gdd/01-mechanics.md#45-ตารางโอกาสตัวอย่าง-ทีมยังไม่มี-trait)
 3. [ ] เปลี่ยนลำดับ roster แล้ว panel ส่งสำรวจยังเลือกยูนิตถูกคน (ไม่พึ่ง index)
 4. [ ] กด End Day ระหว่างทริป หรือหลัง run จบไม่ได้; มี dialog เตือนเมื่ออาหารไม่พอ
 5. [ ] จบ run ทุกแบบแสดง `RunEndPanel` และ Restart ได้
@@ -107,9 +109,10 @@
 - **ห้ามแก้:** `GatherMapController`, `BaseWorkController`, subtree `SkillTriggerPanel`, `MapPanel` — ของเดิม (`BaseWorkPanel`, toggle, `Dispatch`, `MessageUi`) ถูกลบไปแล้วใน P5
 
 ## 📝 Docs to Update
-- [gdd/01-mechanics.md §6](../../gdd/01-mechanics.md#6-starvation--ความหิว) (ปุ่มให้อาหารมี UI แล้ว), [§10](../../gdd/01-mechanics.md) · [gdd/03-art-direction.md §4](../../gdd/03-art-direction.md)
-- [software/04 UI Layer, §4.3, §5, §6](../../software/04-unity-system-design.md) · [software/05](../../software/05-unity-class-diagram.md) · [software/06](../../software/06-unity-core-scene-hierarchy.md) (Canvas, ลบ TestDispatch)
+- [gdd/01-mechanics.md §6](../../../gdd/01-mechanics.md#6-starvation--ความหิว) (ปุ่มให้อาหารมี UI แล้ว), [§10](../../../gdd/01-mechanics.md) · [gdd/03-art-direction.md §4](../../../gdd/03-art-direction.md)
+- [software/04 UI Layer, §4.3, §5, §6](../../../software/04-unity-system-design.md) · [software/05](../../../software/05-unity-class-diagram.md) · [software/06](../../../software/06-unity-core-scene-hierarchy.md) (Canvas, ลบ TestDispatch)
 
 ## 🔗 Related Files
 - [V2 Task Overview](V2-TASK-OVERVIEW.md)
 - [US-V2-FACTORY-01](US-V2-FACTORY-01.md) · [US-V2-SCENE-01](US-V2-SCENE-01.md)
+

@@ -2,6 +2,7 @@
 
 **Goal:** พัฒนาระบบอุปกรณ์ (Equipment Crafting), ระบบเศรษฐกิจอัปเกรดฐาน (Currency & Upgrades), และระบบบันทึกสถานะ (Save/Load) เพื่อบรรลุ Feature-complete Alpha  
 **Timeline:** 2026-09-07 → 2026-09-20 (W10–W11)  
+**Status:** Historical, superseded by the Unity V2 cycle
 **Target Milestone:** [M3 — Feature-complete (Alpha) (2026-09-20)](../02-sprint-planning.md#milestones-presentation--presentation-timeline)  
 
 ---

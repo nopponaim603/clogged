@@ -2,6 +2,7 @@
 
 **Goal:** รวมระบบ Unity 2D C# Architecture (Day ↔ Night Bridge) + เติมระบบหลักที่ขาดให้ครบวงรอบ Playable Loop 30 วัน  
 **Timeline:** 2026-08-10 → 2026-09-06 (W7–W9)  
+**Status:** Historical, superseded by the Unity V2 cycle
 **Target Milestone:** [M2 — Presentable Playable Loop (~2026-09-01)](../02-sprint-planning.md#milestones-presentation--presentation-timeline)  
 
 ---

@@ -1,7 +1,7 @@
 # User Story: US-EQUIP-01 - Equipment Crafting & Perk Synergy
 
-**Status:** ⬜ Backlog
-**Epic:** [Product Backlog](../01-product-backlog.md)
+**Status:** 📦 Archived, unfinished, superseded by Unity V2
+**Epic:** [Product Backlog](../../01-product-backlog.md)
 **Owner:** ทีม clogged
 
 ---
@@ -27,5 +27,5 @@
 ---
 
 ## 🔗 Related Files
-- Backlog: [Product Backlog](../01-product-backlog.md)
-- GDD: [Concept — Unique Selling Points](../../wiki/archive/gdd-v1-prototype/00-concept.md#unique-selling-points-usp)
+- Backlog: [Product Backlog](../../01-product-backlog.md)
+- GDD: [Concept — Unique Selling Points](../../../wiki/archive/gdd-v1-prototype/00-concept.md#unique-selling-points-usp)

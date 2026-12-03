@@ -1,9 +1,11 @@
 # User Story: US-V2-SCENE-01 - ระบบฉากและ Feedback ภายในเกม
 
-**Status:** 🔵 In Progress
-**Epic:** [Product Backlog](../01-product-backlog.md) · [V2 Task Overview](V2-TASK-OVERVIEW.md)
+**Status:** 📦 Archived, partially implemented, pending verification
+**Epic:** [Product Backlog](../../01-product-backlog.md) · [V2 Task Overview](V2-TASK-OVERVIEW.md)
 **Owner:** Dev B — _TBD_ (กลุ่ม 2)
 **Estimate:** L
+
+> Archived on 2026-12-03 because the story still contains stale assumptions and unchecked acceptance criteria. Revalidate each requirement against the current V2 implementation before reopening any item.
 
 ---
 
@@ -52,10 +54,10 @@
 | `Assets/V2/Prefabs/Feedback/` (สร้างใหม่) | DiceRoll, popup, effect |
 
 ### เอกสาร
-- [GDD §4 Send-to-Gather](../../gdd/01-mechanics.md#4-send-to-gather--การออกสำรวจ) (ตาราง tier + odds)
-- [Art Direction](../../gdd/03-art-direction.md) · [Audio Direction](../../gdd/04-audio-direction.md) (ตาราง SFX ↔ event)
-- [System Design §2 Scene Flow, §4.1, §5 Event Map](../../software/04-unity-system-design.md)
-- [Scene Hierarchy](../../software/06-unity-core-scene-hierarchy.md)
+- [GDD §4 Send-to-Gather](../../../gdd/01-mechanics.md#4-send-to-gather--การออกสำรวจ) (ตาราง tier + odds)
+- [Art Direction](../../../gdd/03-art-direction.md) · [Audio Direction](../../../gdd/04-audio-direction.md) (ตาราง SFX ↔ event)
+- [System Design §2 Scene Flow, §4.1, §5 Event Map](../../../software/04-unity-system-design.md)
+- [Scene Hierarchy](../../../software/06-unity-core-scene-hierarchy.md)
 
 ---
 
@@ -69,7 +71,7 @@
 
 ### S2 — ภาพแมปและถ้ำ (M)
 - [ ] พื้นหลังแมป (tilemap หรือภาพ) ใน `MapPanel` + ไอคอนฐานที่ตำแหน่ง `baseOffset`
-- [ ] `Dungeon Prefab` — ไอคอนต่างกัน 3 แบบตามระดับ + ตัวอักษร/รูปทรงกำกับ (ไม่ใช้สีอย่างเดียว — accessibility ใน [Art §7](../../gdd/03-art-direction.md#7-accessibility-notes)); hover + selected state
+- [ ] `Dungeon Prefab` — ไอคอนต่างกัน 3 แบบตามระดับ + ตัวอักษร/รูปทรงกำกับ (ไม่ใช้สีอย่างเดียว — accessibility ใน [Art §7](../../../gdd/03-art-direction.md#7-accessibility-notes)); hover + selected state
 - [ ] Contract C6: ลบ `UnitIconView` ออกจาก `ScoutIcon.prefab` หลังกลุ่ม 3 สร้าง `UnitCard.prefab`
 - [ ] Scout เดินแบบ sprite sheet / ease แทน linear — **คง signature `MoveTo(Vector2, Action)` เดิม**
 
@@ -81,7 +83,7 @@
 
 ### S4 — Feedback, เสียง และ transition (M)
 - [ ] `Assets/V2/Scripts/Feedback/FeedbackManager.cs` — popup ลอยที่ฐาน/การ์ด: `+2 Cooking Material`, `HURT`, `LOST SIGNAL`, trait ใหม่, Core Item unlock/obtain (จาก `OnTripResolved`); ผลโรงงาน (จาก C1 `OnBaseWorkCompleted`)
-- [ ] `Assets/V2/Scripts/Feedback/AudioManager.cs` + AudioMixer (Music / SFX / UI) — ผูก SFX ตาม [Audio §2.2](../../gdd/04-audio-direction.md#22-sound-effects-ผูกกับเหตุการณ์ที่มีอยู่ในระบบแล้ว); ไฟล์เสียง placeholder ได้
+- [ ] `Assets/V2/Scripts/Feedback/AudioManager.cs` + AudioMixer (Music / SFX / UI) — ผูก SFX ตาม [Audio §2.2](../../../gdd/04-audio-direction.md#22-sound-effects-ผูกกับเหตุการณ์ที่มีอยู่ในระบบแล้ว); ไฟล์เสียง placeholder ได้
 - [ ] Day transition — fade + แบนเนอร์ `Day N / 7` ตอน `OnDayStarted`; สรุปการกินจาก C4 `OnDayEnded(DayEndReport)` (ใครกิน ใครหิว ใคร Lost Signal)
 - [ ] Effect จบ run (ก่อน `RunEndPanel` ของกลุ่ม 3 ขึ้น) จาก `OnRunEnded`
 
@@ -105,9 +107,10 @@
 - **เจ้าของ `Core.unity`:** ช่วยตัดสินเมื่อมีคนแก้ scene ชนกัน ([Overview §4](V2-TASK-OVERVIEW.md#4-กติกาการทำงานร่วมกันใน-coreunity))
 
 ## 📝 Docs to Update
-- [software/04 §2 Scene Flow, §4.1, §5](../../software/04-unity-system-design.md) · [software/05](../../software/05-unity-class-diagram.md) (SceneFlowController, DiceRollView, FeedbackManager, AudioManager) · [software/06](../../software/06-unity-core-scene-hierarchy.md) (root + MapPanel)
-- [gdd/03-art-direction.md §1, §5, §6](../../gdd/03-art-direction.md) · [gdd/04-audio-direction.md §1, §3](../../gdd/04-audio-direction.md)
+- [software/04 §2 Scene Flow, §4.1, §5](../../../software/04-unity-system-design.md) · [software/05](../../../software/05-unity-class-diagram.md) (SceneFlowController, DiceRollView, FeedbackManager, AudioManager) · [software/06](../../../software/06-unity-core-scene-hierarchy.md) (root + MapPanel)
+- [gdd/03-art-direction.md §1, §5, §6](../../../gdd/03-art-direction.md) · [gdd/04-audio-direction.md §1, §3](../../../gdd/04-audio-direction.md)
 
 ## 🔗 Related Files
 - [V2 Task Overview](V2-TASK-OVERVIEW.md)
 - [US-V2-FACTORY-01](US-V2-FACTORY-01.md) · [US-V2-UI-01](US-V2-UI-01.md)
+

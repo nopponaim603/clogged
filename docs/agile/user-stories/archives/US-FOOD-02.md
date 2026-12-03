@@ -1,7 +1,7 @@
 # User Story: US-FOOD-02 - Starvation & Crew Health Decay
 
-**Status:** 🏗️ In-Progress
-**Epic:** [Product Backlog](../01-product-backlog.md)
+**Status:** 📦 Archived, unfinished, superseded by Unity V2 starvation rules
+**Epic:** [Product Backlog](../../01-product-backlog.md)
 **Owner:** ทีม clogged
 
 ---
@@ -29,5 +29,5 @@
 ---
 
 ## 🔗 Related Files
-- Backlog: [Product Backlog](../01-product-backlog.md)
-- GDD: [Concept — Win / Lose Conditions](../../wiki/archive/gdd-v1-prototype/00-concept.md#win--lose-conditions)
+- Backlog: [Product Backlog](../../01-product-backlog.md)
+- GDD: [Concept — Win / Lose Conditions](../../../wiki/archive/gdd-v1-prototype/00-concept.md#win--lose-conditions)

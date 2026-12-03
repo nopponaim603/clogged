@@ -1,7 +1,7 @@
 # User Story: US-MISSION-02 - Collaborative Mission System
 
-**Status:** 🟢 DONE
-**Epic:** [Product Backlog](../01-product-backlog.md)
+**Status:** ✅ Done, archived 2026-12-03
+**Epic:** [Product Backlog](../../01-product-backlog.md)
 **Owner:** ทีม clogged
 
 ---
@@ -29,6 +29,6 @@
 ---
 
 ## 🔗 Related Files
-- Backlog: [Product Backlog](../01-product-backlog.md)
-- GDD: [Concept — Unique Selling Points](../../wiki/archive/gdd-v1-prototype/00-concept.md#unique-selling-points-usp)
-- Mechanics: [Core Mechanics — Mission System](../../gdd/01-mechanics.md)
+- Backlog: [Product Backlog](../../01-product-backlog.md)
+- GDD: [Concept — Unique Selling Points](../../../wiki/archive/gdd-v1-prototype/00-concept.md#unique-selling-points-usp)
+- Mechanics: [Core Mechanics — Mission System](../../../gdd/01-mechanics.md)

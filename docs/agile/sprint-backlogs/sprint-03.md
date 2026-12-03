@@ -2,6 +2,7 @@
 
 **Goal:** เพิ่มเติมเนื้อหาเกม (Monsters, Relics, Crew Perks), นำเข้า Visual & Audio Art Direction, และปรับแต่ง Gameplay Balance ให้สมบูรณ์  
 **Timeline:** 2026-09-21 → 2026-10-18 (W12–W16)  
+**Status:** Historical, superseded by the Unity V2 cycle
 **Target Milestone:** [M4 — Content-complete (Beta) (2026-10-18)](../02-sprint-planning.md#milestones-presentation--presentation-timeline)  
 
 ---

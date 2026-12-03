@@ -1,8 +1,9 @@
 # Unity V2 — แบ่งงาน Developer 3 คน (Overview)
 
 **Created:** 2026-10-14 | **Codebase:** `Unity-Projects/Assets/V2/` (scene `V2/Scenes/Core.unity`)
+**Status:** 📦 Archived work allocation, superseded 2026-12-03
 > เอกสารนี้สรุปการแบ่งงาน 3 กลุ่ม, ไฟล์ที่แต่ละกลุ่มเป็นเจ้าของ, และจุดที่ต้องประสานงานกัน — รายละเอียด task อยู่ใน user story ของแต่ละกลุ่ม
-> อ่านประกอบ: [GDD Mechanics](../../gdd/01-mechanics.md) · [Unity V2 System Design](../../software/04-unity-system-design.md) · [Class Diagram](../../software/05-unity-class-diagram.md) · [Core Scene Hierarchy](../../software/06-unity-core-scene-hierarchy.md)
+> อ่านประกอบ: [GDD Mechanics](../../../gdd/01-mechanics.md) · [Unity V2 System Design](../../../software/04-unity-system-design.md) · [Class Diagram](../../../software/05-unity-class-diagram.md) · [Core Scene Hierarchy](../../../software/06-unity-core-scene-hierarchy.md)
 
 ## 1. กลุ่มงาน
 
@@ -13,7 +14,7 @@
 | **3. UI หลักของเกม** | [US-V2-UI-01](US-V2-UI-01.md) | StatusBar, การ์ดยูนิต (+ ปุ่มให้อาหาร), panel ส่งสำรวจ, ผลการสำรวจ, ปุ่ม End Day, หน้าจอจบเกม | Dev C — _TBD_ |
 
 > "โรงงาน" ในเอกสารนี้หมายถึงระบบ **Base Work** ของ V2 (`BaseWorkController` / `SkillTriggerPanel` + `SkillFlowController`) ซึ่งเป็นระบบผลิตเพียงระบบเดียวในเกมตอนนี้
-> **อัปเดต 2026-10-28:** UI ของระบบนี้ถูก redesign ครบ P0–P5 — `BaseWorkPanel` (dropdown) ถูกลบแล้ว ดู [UI Layout Redesign §7.10](../../software/07-unity-v2-ui-layout-redesign.md)
+> **อัปเดต 2026-10-28:** UI ของระบบนี้ถูก redesign ครบ P0–P5 — `BaseWorkPanel` (dropdown) ถูกลบแล้ว ดู [UI Layout Redesign §7.10](../../../software/07-unity-v2-ui-layout-redesign.md)
 
 ```mermaid
 flowchart LR
@@ -91,12 +92,12 @@ flowchart LR
 
 | เอกสาร | G1 | G2 | G3 |
 |---|:-:|:-:|:-:|
-| [gdd/01-mechanics.md](../../gdd/01-mechanics.md) | §5 Base Work | — | §6 Starvation (ปุ่มให้อาหาร) |
-| [gdd/03-art-direction.md](../../gdd/03-art-direction.md) | — | §1, §5, §6 | §4 Layout |
-| [gdd/04-audio-direction.md](../../gdd/04-audio-direction.md) | — | §1, §3 | — |
-| [software/04-unity-system-design.md](../../software/04-unity-system-design.md) | BaseWorkController, §4.2 | §2 Scene Flow, §4.1, §5 Event Map | UI Layer, §4.3, §6 |
-| [software/05-unity-class-diagram.md](../../software/05-unity-class-diagram.md) | class ใหม่ของโรงงาน | class ใหม่ฉาก/feedback | class ใหม่ UI |
-| [software/06-unity-core-scene-hierarchy.md](../../software/06-unity-core-scene-hierarchy.md) | `SkillTriggerPanel` subtree | root + `MapPanel` | `Canvas` ส่วนอื่น |
+| [gdd/01-mechanics.md](../../../gdd/01-mechanics.md) | §5 Base Work | — | §6 Starvation (ปุ่มให้อาหาร) |
+| [gdd/03-art-direction.md](../../../gdd/03-art-direction.md) | — | §1, §5, §6 | §4 Layout |
+| [gdd/04-audio-direction.md](../../../gdd/04-audio-direction.md) | — | §1, §3 | — |
+| [software/04-unity-system-design.md](../../../software/04-unity-system-design.md) | BaseWorkController, §4.2 | §2 Scene Flow, §4.1, §5 Event Map | UI Layer, §4.3, §6 |
+| [software/05-unity-class-diagram.md](../../../software/05-unity-class-diagram.md) | class ใหม่ของโรงงาน | class ใหม่ฉาก/feedback | class ใหม่ UI |
+| [software/06-unity-core-scene-hierarchy.md](../../../software/06-unity-core-scene-hierarchy.md) | `SkillTriggerPanel` subtree | root + `MapPanel` | `Canvas` ส่วนอื่น |
 
 ## 3. Interface Contracts (ตกลงกันก่อนเริ่มเขียน)
 
@@ -150,10 +151,11 @@ gantt
 
 - [ ] เล่นครบ 1 run ใน `Core.unity` ได้ทั้งชนะและแพ้ โดยไม่มี error ใน Console
 - [ ] ไม่มีตัวเลข balance ใหม่ hard-code ใน UI — อ่านจาก Controller / config เสมอ
-- [ ] ตัวเลขใน UI ตรงกับ [GDD Mechanics](../../gdd/01-mechanics.md) (หรืออัปเดต GDD ถ้าตั้งใจเปลี่ยน)
+- [ ] ตัวเลขใน UI ตรงกับ [GDD Mechanics](../../../gdd/01-mechanics.md) (หรืออัปเดต GDD ถ้าตั้งใจเปลี่ยน)
 - [ ] อัปเดตเอกสารตามตาราง §2
 - [ ] PR มีภาพหน้าจอ/GIF ของสิ่งที่เปลี่ยน
 
 ## Related Documents
-- [Product Backlog](../01-product-backlog.md)
-- [Team](../team.md)
+- [Product Backlog](../../01-product-backlog.md)
+- [Team](../../team.md)
+

@@ -2,6 +2,7 @@
 
 **Goal:** ดำเนินการทดสอบอย่างครบถ้วน (Full Regression Testing), แก้ไขบั๊ก, เพิ่มประสิทธิภาพ (Performance Optimization), และจัดทำ Release Build ส่งมอบโครงการ  
 **Timeline:** 2026-10-19 → 2026-11-01 (W17–W18)  
+**Status:** Historical, superseded by the Unity V2 cycle
 **Target Milestone:** [M5 — Release (Gold) (2026-11-01)](../02-sprint-planning.md#milestones-presentation--presentation-timeline)  
 
 ---

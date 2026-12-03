@@ -2,6 +2,7 @@
 
 **Goal:** พิสูจน์ว่า core loop "สนุก" ด้วย grayblock — เล่นจบ 1 ด่านได้ตั้งแต่วางแผนถึงจบวัน
 **Timeline:** 2026-07-13 → 2026-08-09 (W3–W6)
+**Status:** Closed, historical. Completed stories were archived on 2026-12-03.
 > Core loop ส่วนใหญ่ถูกสร้างไว้แล้วในโค้ดทดลองก่อนเปิด sprint นี้ (ดู [System Design](../../software/01-system-design.md)) — sprint นี้เน้นปิดช่องว่างที่เหลือ + decision gate ไม่ใช่สร้างใหม่ทั้งหมด
 
 ## 📅 Internal Timeline
