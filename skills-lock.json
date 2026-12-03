@@ -1,53 +1,60 @@
 {
-  "version": 1,
   "skills": {
     "caveman": {
-      "source": "JuliusBrussee/skills",
-      "sourceType": "github",
+      "computedHash": "aea403e6fac55a7404d337faa8e6b76188d67d1c078c651fd06590ddcfdcabef",
       "skillPath": "skills/caveman/SKILL.md",
-      "computedHash": "b0e7741886c0c32270cedc1a2fc21c2879d90964d3ce00f24952de7064613404"
+      "source": "JuliusBrussee/skills",
+      "sourceType": "github"
     },
     "context-canary": {
-      "source": "JuliusBrussee/skills",
-      "sourceType": "github",
+      "computedHash": "9542aeced1ee56b261ba0fbf992982e9167003c3d93da080b01ae51697e8248f",
       "skillPath": "skills/context-canary/SKILL.md",
-      "computedHash": "c09fb85a6554668da8bcc909c277b110d5c84339b09a09c23875b666df95682e"
+      "source": "JuliusBrussee/skills",
+      "sourceType": "github"
+    },
+    "diagram-design": {
+      "commit": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
+      "computedHash": "45fd5074301f4caaf500049f00da7e6e5fa7cdacda106e823ada264b7c44f3a5",
+      "skillPath": "skills/diagram-design/SKILL.md",
+      "source": "cathrynlavery/diagram-design",
+      "sourceType": "github"
     },
     "fuck-slop": {
-      "source": "JuliusBrussee/skills",
-      "sourceType": "github",
+      "computedHash": "948a85575ae0e647d7f7e9c9b0217bc1c4e95504a1eb029e21ec113a075931a6",
       "skillPath": "skills/fuck-slop/SKILL.md",
-      "computedHash": "3332e0e40b1611ff8833111f2aa9bfc35095a60b6f201a63b9a5771e6046d552"
+      "source": "JuliusBrussee/skills",
+      "sourceType": "github"
     },
     "grill-me": {
-      "source": "JuliusBrussee/skills",
-      "sourceType": "github",
+      "computedHash": "e52c3237de3a9fb1f5573bebdecaab8db392751190a4788172bfb51932f45813",
       "skillPath": "skills/grill-me/SKILL.md",
-      "computedHash": "084fb183af7cd0000bdf8719601190d9f5113b19289da61a315e684f693717ee"
+      "source": "JuliusBrussee/skills",
+      "sourceType": "github"
     },
     "interface-kit": {
-      "source": "JuliusBrussee/skills",
-      "sourceType": "github",
+      "computedHash": "ee861670eae37d6b9e5b7cf4be69a63449512ff86faeda19c263d52197a49e0b",
       "skillPath": "skills/interface-kit/SKILL.md",
-      "computedHash": "3990d2fa28800ba93aa32ebfbb2b7277e0bd368111b85363bfe943fd19bb3b3a"
+      "source": "JuliusBrussee/skills",
+      "sourceType": "github"
     },
     "junior-to-senior": {
-      "source": "JuliusBrussee/skills",
-      "sourceType": "github",
+      "computedHash": "131b5de7d0603b90b8569aeab2cb108388d559c97929784698d2268045f40a97",
       "skillPath": "skills/junior-to-senior/SKILL.md",
-      "computedHash": "5b41e5ad713680a3a0512f01e4e1db89f2ef6a9da44c77fec18a243fa77c58bf"
+      "source": "JuliusBrussee/skills",
+      "sourceType": "github"
     },
     "last-20-percent": {
-      "source": "JuliusBrussee/skills",
-      "sourceType": "github",
+      "computedHash": "1462c7e6df08c64d5c2b4b77eb38dc0f4f513977c5eebb8ef1ec6bbf0bbfba3e",
       "skillPath": "skills/last-20-percent/SKILL.md",
-      "computedHash": "bfaee3869d5d401bef345651003d0b062bae1ea97e9c1ebd5f5026566fdd4c34"
+      "source": "JuliusBrussee/skills",
+      "sourceType": "github"
     },
     "loop-factory": {
-      "source": "JuliusBrussee/skills",
-      "sourceType": "github",
+      "computedHash": "d25a476c02450acb7ff9656cd1b6e8bd8416226110ccf047c5717706d9fc3918",
       "skillPath": "skills/loop-factory/SKILL.md",
-      "computedHash": "b54d4317d4c976d30dfcafb14d1d2f6f928f0fe33fb3273398c84399defcee6a"
+      "source": "JuliusBrussee/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
