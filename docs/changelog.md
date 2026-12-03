@@ -1,5 +1,10 @@
 # Documentation Changelog — clogged
 
+## 2026-12-03
+
+- เพิ่ม [รายงานผลงานของเอกราช](./agile/reports/2026-11-25-to-2026-11-30-eakkarat-work-report.md) ครอบคลุม 5 commits ระหว่างวันที่ 25-30 พฤศจิกายน 2026
+- เพิ่มลิงก์รายงานใน [05-report-backlog.md](./agile/05-report-backlog.md) และ [docs/index.md](./index.md)
+
 ## 2026-11-25 (ยืนยันกฎจากการทบทวน A 0.2)
 
 - ยืนยันใช้ **KEY/BOX แยกกัน**, Fumble ทำให้ทุกคนในทริป Hurt, โบนัสส่ง 2 คน +25 และ Hard Success = `⌊SV / 2⌋`
