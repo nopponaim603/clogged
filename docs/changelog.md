@@ -1,13 +1,21 @@
 # Documentation Changelog — clogged
 
-<<<<<<< HEAD
-## 2026-10-29
+## 2026-11-25 (ยืนยันกฎจากการทบทวน A 0.2)
 
-- **Unity V2 design documentation refresh** — ปรับ GDD ทั้ง 5 ฉบับและเอกสาร Unity V2 system design, class diagram, Core/Main Menu scene hierarchy และ UI layout snapshot ให้สอดคล้องกับ `Unity-Projects/Assets/V2`: แยกกล่อง/กุญแจที่สุ่มดรอปอิสระ, scene flow และ checkpoint save/restore, ผลจบ run/crystal reveal, ลำดับให้อาหาร และสิ่งที่ยังไม่มี UI/audio; ปรับดัชนีเอกสารให้ชี้ไปยังข้อมูลปัจจุบัน แยก Web Prototype เป็นเอกสารอ้างอิง
-- **UI layout spec diagrams (draw.io)** — `docs/software/07-unity-v2-ui-layout-redesign.md`: แทน ASCII แผนผังโซน §3.1 และ Mermaid flow §6.1–§6.3 (Cook/Craft, Heal, สำรวจ) ด้วยรูป PNG; เก็บต้นฉบับ `.drawio` (+ `.svg`) ใน `docs/software/diagrams/`
-- **Repository layout** — เปลี่ยนชื่อโฟลเดอร์โปรเจกต์ Phaser จาก `prototype_resource_game/` เป็น `src/` และย้าย AI Gateway ไปไว้ที่ `scripts/ai-gateway/`; ปรับคำสั่งใช้งาน, เอกสาร, skill references และ ignore rules ตามตำแหน่งใหม่
+- ยืนยันใช้ **KEY/BOX แยกกัน**, Fumble ทำให้ทุกคนในทริป Hurt, โบนัสส่ง 2 คน +25 และ Hard Success = `⌊SV / 2⌋`
+- ปรับตารางโอกาสตัวอย่างใน [01-mechanics.md](./gdd/01-mechanics.md) ตามสูตร `/2` และบันทึกว่า Unity implementation ยังใช้ `SV / 3`
+- อธิบาย `Death / Missing / Lost Signal` ว่าเป็นชื่อ 3 ระดับของสถานะเสียยูนิตถาวรเดียวกัน: สถานะปัจจุบัน ชื่อเดิม และคำเชิงเนื้อเรื่อง
+- อธิบาย Talent `Exploring` ของ Dan ว่าคูณ loot ปกติและ bonus loot ×2 แต่ไม่คูณหรือเพิ่มโอกาส KEY/BOX
+- ปรับคำใน Narrative, Art Direction และ Audio Direction ให้สื่อระบบเดียวกัน โดยยังไม่เปลี่ยนชื่อ UI ที่เกี่ยวข้อง
 
-=======
+## 2026-11-25
+
+- **เชื่อม GDD กับ Google Doc “Clogged A 0.2 — ส่งคนออกไปเอาของ”**
+  - เพิ่ม [docs/gdd/05-source-alignment.md](./gdd/05-source-alignment.md) แยกรายการที่ตรงกัน ระบบที่ V2 เพิ่ม และ 10 จุดขัดแย้งที่ต้องทบทวน
+  - ยืนยันค่ากฎที่ไม่ขัดกัน เช่น 4 ยูนิต, AP 3, ต้นทุน Cook/Heal/Craft, ความหิวสูงสุด 3 stack, base SV 80/55/30 และช่วง Fumble
+  - บันทึกสถานะช่วงแรกของการเทียบเอกสาร: KEY/BOX อิสระกัน, Fumble ทำให้คนในทริป Hurt และส่งคู่ +25; Hard Success `/2` กับ `/3` ถูกแยกไว้รอคำยืนยัน
+  - เพิ่มลิงก์แหล่ง A 0.2 และรายงาน alignment ใน `gdd/00-concept.md`, `gdd/01-mechanics.md`, `docs/index.md` และ `wiki/google-drive-index.md`
+
 ## 2026-11-03 (รอบ 24)
 
 - **v0.47 (แก้บั๊ก: heal แล้วยูนิตที่ AP หมดกลับมากดได้)** —
@@ -291,7 +299,6 @@
   - **HUD:** ปุ่ม MENU + HELP ซ้ายบน, หน้า Help เปล่า (รอ content), ย้าย Core Item ไปข้าง DayFrame, ปุ่มสลับโหมด Craft
   - **อื่น ๆ:** `TmpFont` แก้ label ที่สร้างจากโค้ดไม่มีฟอนต์ (ทำให้ `TMP_Settings.defaultFontAsset` = null ตอนรัน) · คืน shader `TextMeshPro/Bitmap` ให้ `PixelTileset.mat` (เดิมตกเป็น `Hidden/InternalErrorShader` ทำให้ข้อความทั้งเกมเป็นสีม่วง) · `TestUiRedesign` เพิ่ม 13 ข้อ → **ALL PASS 75 ข้อ**, console 0 error 0 warning
 
->>>>>>> origin/Kagerou
 ## 2026-10-28
 
 - **v0.23 (คริสตัลเป็น popup กลางจอ — §7.20 ปรับ, §7.21)** — รีวิว: การเอาคริสตัลไปแทนช่องกล่องทำให้ HUD อ่านไม่เป็น inventory (ของที่ถืออยู่หายไปกลายเป็นอย่างอื่น) → ช่องกล่องยังเป็น**กล่อง**แต่เปลี่ยนเป็น **ฝาเปิด** (`coreitem_panel_orange_bar` / `coreitem_panel_yellow_bar`) และย้ายคริสตัลไปเป็น popup กลางจอ · เพิ่ม `Scripts/UI/CrystalRevealView.cs` — สร้าง UI เองในโค้ด (backdrop ทึบ 0.82, คริสตัล `192×192` = 16× ของ 12×12, caption "THE BOX IS OPEN" จากฟอนต์ pixel), เฝ้า edge `HasBothCoreItems` ใน `Update()`, fade ด้วย `Mathf.MoveTowards` ไม่ใช้ coroutine (เทสต์ในเฟรมเดียว/ตอน pause ยังได้ค่าเดิม), `wasOpen` เริ่มจากค่าจริงใน `Awake` กันเด้งซ้ำตอนโหลดซีนที่ชนะแล้ว, คลิกที่ไหนก็ปิด · `CoreItemArt` เพิ่ม field `openBox`, `StatusBarView` ใช้ `_bar` แทนคริสตัล · `TestUiRedesign` เพิ่ม 3 ข้อ และข้อ raycast ข้าม popup ตอนปิด → **ALL PASS 52 ข้อ** · AC ข้อ 33–34
@@ -365,7 +372,7 @@
 ## 2026-08-03
 
 
-- **Game Loop Audit & User Story Breakdown** — Audit `src` against [gdd/00-concept.md](./gdd/00-concept.md):
+- **Game Loop Audit & User Story Breakdown** — Audit `prototype_resource_game` against [gdd/00-concept.md](./gdd/00-concept.md):
   - Created [US-TIME-02.md](./agile/user-stories/US-TIME-02.md) — Day Cycle Bug Fix & Clean State Reset
   - Created [US-MISSION-02.md](./agile/user-stories/US-MISSION-02.md) — Collaborative Mission System
   - Created [US-BASE-02.md](./agile/user-stories/US-BASE-02.md) — Night Phase Base Defense & Escalation
@@ -377,7 +384,7 @@
 ## 2026-07-30
 
 
-- **GDD v1.0 Reverse-Engineered from prototype source code** — Documented all mechanics as implemented in `src/src/`:
+- **GDD v1.0 Reverse-Engineered from prototype source code** — Documented all mechanics as implemented in `prototype_resource_game/src/`:
   - [00-concept.md](./gdd/00-concept.md) — Full game concept with scene flow, systems architecture, mission chaining
   - [01-mechanics.md](./gdd/01-mechanics.md) — Day/Night cycle, crew stats, perks, resources, map gen, time system
   - [02-narrative.md](./gdd/02-narrative.md) — World setting, monster ecology, character backgrounds
@@ -394,7 +401,7 @@
 
 ## 2026-07-18
 - **Refactored MCP Unity server**:
-  - Moved `mcp-unity` out of the AI Gateway folder to the workspace root `mcp-unity/` to make it modular and separate from API routing.
+  - Moved `mcp-unity` out of `ai-gateway/` to the workspace root `mcp-unity/` to make it modular and separate from API routing.
   - Added automation setup scripts (`setup.ps1` and `setup.cmd`) to handle cloning, installing, and building of the external `CoderGamester/mcp-unity` server.
   - Updated configuration files (`kilo.json` and `Unity-Projects/opencode.json`) to use a deterministic static path, resolving the issue with variable commit hashes in the Unity PackageCache.
   - Configured git ignore rules to ignore only the cloned external repository folder (`mcp-unity/cloned/`) while tracking project-specific setup and documentation files.
@@ -402,8 +409,8 @@
 
 ## 2026-07-13
 - **Restructured** entire doc suite to the `docs/gdd/`, `docs/software/`, `docs/agile/`, `docs/wiki/` layout.
-- **Created** `gdd/00-concept.md`, `gdd/01-mechanics.md` — derived from the original `Idea-design.md` draft, reconciled against the actual `src/` codebase. Flagged an unresolved **design pivot**: the shipped prototype is a crew-dispatch/day-night survival game, not the factory-pipeline concept in the original draft.
-- **Created** `software/01-system-design.md`, `software/02-class-diagram.md` — reverse-engineered from `src/src/` (entities, systems, scenes, ui).
+- **Created** `gdd/00-concept.md`, `gdd/01-mechanics.md` — derived from the original `Idea-design.md` draft, reconciled against the actual `prototype_resource_game/` codebase. Flagged an unresolved **design pivot**: the shipped prototype is a crew-dispatch/day-night survival game, not the factory-pipeline concept in the original draft.
+- **Created** `software/01-system-design.md`, `software/02-class-diagram.md` — reverse-engineered from `prototype_resource_game/src/` (entities, systems, scenes, ui).
 - **Created** `agile/01-product-backlog.md` with Must/Should/Nice-have items, status-tagged against what's actually implemented.
 - **Created** `agile/02-sprint-planning.md` (migrated from `plan.md`) and `agile/sprint-backlogs/sprint-01.md` for the Phase 1 / Prototype sprint (2026-07-13 → 2026-08-09).
 - **Migrated** `team.md` → `agile/team.md`; `Meeting Notes/*.md` → `agile/meeting-backlogs/*.md` + new hub `agile/03-meeting-backlogs.md`.
