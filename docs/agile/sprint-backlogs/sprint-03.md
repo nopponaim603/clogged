@@ -1,9 +1,9 @@
 # Sprint 03: Content & Polish — Content-complete (Beta)
 
-**Goal:** เพิ่มเติมเนื้อหาเกม (Monsters, Relics, Crew Perks), นำเข้า Visual & Audio Art Direction, และปรับแต่ง Gameplay Balance ให้สมบูรณ์  
-**Timeline:** 2026-09-21 → 2026-10-18 (W12–W16)  
+**Goal:** เพิ่มเติมเนื้อหาเกม (Monsters, Relics, Crew Perks), นำเข้า Visual & Audio Art Direction, และปรับแต่ง Gameplay Balance ให้สมบูรณ์
+**Timeline:** 2026-09-21 → 2026-10-18 (W12–W16)
 **Status:** Historical, superseded by the Unity V2 cycle
-**Target Milestone:** [M4 — Content-complete (Beta) (2026-10-18)](../02-sprint-planning.md#milestones-presentation--presentation-timeline)  
+**Target Milestone:** [M4 — Content-complete (Beta) (2026-10-18)](../02-sprint-planning.md#historical-roadmap)
 
 ---
 
@@ -14,12 +14,12 @@ gantt
     title Sprint 03 Tasks (W12–W16)
     dateFormat  YYYY-MM-DD
     axisFormat  %b %d
-    
+
     section Content & Art
     US-ART-01 Visual Polish & 2D Art Integration :c1, 2026-09-21, 10d
     US-NARR-01 Narrative Events & World Lore :c2, 2026-09-28, 7d
     Audio Integration (SFX, Day/Night BGM) :c3, 2026-10-05, 7d
-    
+
     section Balance & Beta
     Gameplay Balancing & Wave Tuning :c4, 2026-10-08, 7d
     External Playtesting & Beta Feedback :c5, 2026-10-12, 5d

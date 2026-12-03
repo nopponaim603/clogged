@@ -11,9 +11,9 @@
 
 ในช่วงสัปดาห์ที่ 33–34 (ช่วงครึ่งแรกของ Sprint 02a) ทีมพัฒนาได้มุ่งเน้นการขยายสถาปัตยกรรมทั้งสองฝั่งอย่างมีนัยสำคัญ:
 
-1. **Unity 2D Engine**: พัฒนาระบบ UI กลางวัน (Day Scene) และระบบเดินเรือนำทาง ([ShipNavigatorUI.cs](file:///c:/Users/noppon/source/04_UNITY/clogged/Unity-Projects/Assets/Day/Scripts/UI/ShipNavigatorUI.cs)) พร้อมสรุปผลรายวัน ([DayEndSummaryUI.cs](file:///c:/Users/noppon/source/04_UNITY/clogged/Unity-Projects/Assets/Day/Scripts/UI/DayEndSummaryUI.cs)) และระบบรับสมัครลูกเรือ ([RecruitEventUI.cs](file:///c:/Users/noppon/source/04_UNITY/clogged/Unity-Projects/Assets/Day/Scripts/UI/RecruitEventUI.cs))
+1. **Unity 2D Engine**: พัฒนาระบบ UI กลางวัน (Day Scene) และระบบเดินเรือนำทาง ([ShipNavigatorUI.cs](../../../../Unity-Projects/Assets/Day/Scripts/UI/ShipNavigatorUI.cs)) พร้อมสรุปผลรายวัน ([DayEndSummaryUI.cs](../../../../Unity-Projects/Assets/Day/Scripts/UI/DayEndSummaryUI.cs)) และระบบรับสมัครลูกเรือ ([RecruitEventUI.cs](../../../../Unity-Projects/Assets/Day/Scripts/UI/RecruitEventUI.cs))
 2. **Phaser Web Prototype**: ยกระดับระบบ State Persistence ข้ามฉากระหว่าง `TravelScene.ts` กับ `NightScene.ts` ทำให้ข้อมูลแผนที่และการเดินทางคงอยู่ตลอดลูป พร้อมทั้งปรับสมดุลทรัพยากรเริ่มต้นใน `ResourceManager.ts`
-3. **Architecture & Tooling**: จัดทำเอกสาร Software Class Design ฉบับเต็ม ([03-class-design.md](file:///c:/Users/noppon/source/04_UNITY/clogged/docs/software/03-class-design.md)) และติดตั้ง Agentic AI Infrastructure / Unity MCP Server สำหรับสนับสนุนการพัฒนา
+3. **Architecture & Tooling**: จัดทำเอกสาร Software Class Design ฉบับเต็ม ([03-class-design.md](../../../../docs/software/03-class-design.md)) และติดตั้ง Agentic AI Infrastructure / Unity MCP Server สำหรับสนับสนุนการพัฒนา
 
 ---
 
@@ -24,14 +24,14 @@
 **บทบาท / โมดูล:** Unity 2D Day Phase & Navigation & UI Architecture
 
 - 🟢 **ระบบนำทางและเลือกเส้นทางเดินเรือ (Ship Navigation System)**:
-  - พัฒนา [ShipNavigatorUI.cs](file:///c:/Users/noppon/source/04_UNITY/clogged/Unity-Projects/Assets/Day/Scripts/UI/ShipNavigatorUI.cs) และ [ShipNodeOption.cs](file:///c:/Users/noppon/source/04_UNITY/clogged/Unity-Projects/Assets/Day/Scripts/UI/ShipNodeOption.cs) สำหรับควบคุมหน้าต่างเลือกโหนดแผนที่และการเดินทาง
-  - ปรับปรุง [GameManager.cs](file:///c:/Users/noppon/source/04_UNITY/clogged/Unity-Projects/Assets/Day/Scripts/System/GameManager.cs) ให้รองรับการมอบผลประโยชน์และโบนัสทรัพยากรเมื่อผู้เล่นเลือก Bonus Node
+  - พัฒนา [ShipNavigatorUI.cs](../../../../Unity-Projects/Assets/Day/Scripts/UI/ShipNavigatorUI.cs) และ [ShipNodeOption.cs](../../../../Unity-Projects/Assets/Day/Scripts/UI/ShipNodeOption.cs) สำหรับควบคุมหน้าต่างเลือกโหนดแผนที่และการเดินทาง
+  - ปรับปรุง [GameManager.cs](../../../../Unity-Projects/Assets/Day/Scripts/System/GameManager.cs) ให้รองรับการมอบผลประโยชน์และโบนัสทรัพยากรเมื่อผู้เล่นเลือก Bonus Node
 - 🟢 **แผง UI สรุปผลสิ้นวันและอีเวนต์ลูกเรือ (Summary & Event Panels)**:
-  - พัฒนา [DayEndSummaryUI.cs](file:///c:/Users/noppon/source/04_UNITY/clogged/Unity-Projects/Assets/Day/Scripts/UI/DayEndSummaryUI.cs) แสดงสรุปผลทรัพยากรที่ได้รับและความเสียหายในแต่ละวัน
-  - พัฒนา [RecruitEventUI.cs](file:///c:/Users/noppon/source/04_UNITY/clogged/Unity-Projects/Assets/Day/Scripts/UI/RecruitEventUI.cs) สำหรับหน้าต่างโต้ตอบการรับลูกเรือใหม่เข้าสู่ยาน
+  - พัฒนา [DayEndSummaryUI.cs](../../../../Unity-Projects/Assets/Day/Scripts/UI/DayEndSummaryUI.cs) แสดงสรุปผลทรัพยากรที่ได้รับและความเสียหายในแต่ละวัน
+  - พัฒนา [RecruitEventUI.cs](../../../../Unity-Projects/Assets/Day/Scripts/UI/RecruitEventUI.cs) สำหรับหน้าต่างโต้ตอบการรับลูกเรือใหม่เข้าสู่ยาน
 - 🟢 **ปรับปรุงโครงสร้าง Unity System**:
   - จัดระเบียบ C# Scripts ฝั่ง Day เข้าโฟลเดอร์ `Assets/Day/Scripts/System/`
-  - ทำความสะอาดและอัปเดตฉากหลัก [ShipDay.unity](file:///c:/Users/noppon/source/04_UNITY/clogged/Unity-Projects/Assets/Day/Scenes/ShipDay.unity) ให้มีความพร้อมในการเชื่อมต่อ
+  - ทำความสะอาดและอัปเดตฉากหลัก [ShipDay.unity](../../../../Unity-Projects/Assets/Day/Scenes/ShipDay.unity) ให้มีความพร้อมในการเชื่อมต่อ
 
 ---
 
@@ -55,7 +55,7 @@
 **บทบาท / โมดูล:** Software Class Architecture, AI Tools & Agile Governance
 
 - 🟢 **จัดทำเอกสาร Software Class Design**:
-  - เขียนและจัดทำเอกสารสถาปัตยกรรมระบบ [03-class-design.md](file:///c:/Users/noppon/source/04_UNITY/clogged/docs/software/03-class-design.md) ครอบคลุม Class Diagrams และ Component Hierarchy ทั้งฝั่ง Unity 2D C# และ Phaser TypeScript
+  - เขียนและจัดทำเอกสารสถาปัตยกรรมระบบ [03-class-design.md](../../../../docs/software/03-class-design.md) ครอบคลุม Class Diagrams และ Component Hierarchy ทั้งฝั่ง Unity 2D C# และ Phaser TypeScript
 - 🟢 **วางระบบ Agentic AI Infrastructure**:
   - คอนฟิก AI Provider (NapLab AI Provider / Naplab-vllm) และเชื่อมต่อ Unity MCP Server ใน `.kilo/kilo.json` และ `.claude/settings.json` เพื่อรองรับการควบคุม Unity Editor ผ่าน Agent
 - 🟢 **บริหารจัดการ Agile Artifacts**:
@@ -68,7 +68,7 @@
 **บทบาท / โมดูล:** Dynamic Map Scaling & Unity Combat System
 
 - 🟡 **สถานะการดำเนินงาน**: อยู่ระหว่างเตรียมงานและพัฒนาตาม Sprint 02a Backlog:
-  - **ปาร์ค:** วิจัยและจัดเตรียมโครงสร้าง Dynamic Map Scaling ตามระยะทาง ([US-MAP-01](../../user-stories/US-MAP-01.md))
+  - **ปาร์ค:** วิจัยและจัดเตรียมโครงสร้าง Dynamic Map Scaling ตามระยะทาง ([US-MAP-01](../../user-stories/archives/US-MAP-01.md))
   - **เอก:** จัดเตรียมกราฟิก Asset และตรวจสอบระบบ Enemy Combat / Spawner ในฝั่ง Unity
 
 ---
@@ -103,9 +103,9 @@
 
 1. **Unity Day ↔ Night Bridge**:
    - **สิ่งที่ต้องทำ**: นำ UI ระบบกลางวันของ `ShipDay.unity` เชื่อมต่อเข้ากับ `SampleScene.unity` (Night Combat) ผ่าน Scene Switcher อัตโนมัติ
-2. **Food Shortage Debuff ([US-FOOD-02](../../user-stories/US-FOOD-02.md))**:
+2. **Food Shortage Debuff ([US-FOOD-02](../../user-stories/archives/US-FOOD-02.md))**:
    - **สิ่งที่ต้องทำ**: เชื่อมต่อบทลงโทษ Starvation ลดค่า Stat ความเร็วและประสิทธิภาพการทำงานของลูกเรือ 30–50%
-3. **Dynamic Distance Difficulty Scaling ([US-MAP-01](../../user-stories/US-MAP-01.md))**:
+3. **Dynamic Distance Difficulty Scaling ([US-MAP-01](../../user-stories/archives/US-MAP-01.md))**:
    - **สิ่งที่ต้องทำ**: ปรับให้โหนดที่อยู่ห่างไกลมีความยากและของรางวัลที่ทวีคูณขึ้นตามระยะทาง
 
 ---
@@ -113,8 +113,8 @@
 ## 🎯 Next Week Priorities (แผนงานสำคัญสัปดาห์ถัดไป)
 
 1. **เชื่อมต่อ Scene Bridge ใน Unity (Day ↔ Night)**: รวม `ShipDay.unity` และ `Night Scene` เข้าด้วยกันเพื่อเริ่มทดสอบ Playable Loop บน Unity
-2. **พัฒนาระบบ Starvation Debuffs ([US-FOOD-02](../../user-stories/US-FOOD-02.md))** บน Phaser / Unity
-3. **จัดทำระบบ Proactive Warning UI ([US-WARN-01](../../user-stories/US-WARN-01.md))** แจ้งเตือนทรัพยากรล้น/ขาดก่อนกดจบวัน
+2. **พัฒนาระบบ Starvation Debuffs ([US-FOOD-02](../../user-stories/archives/US-FOOD-02.md))** บน Phaser / Unity
+3. **จัดทำระบบ Proactive Warning UI ([archived backlog item](../../01-product-backlog.md#archived-work))** แจ้งเตือนทรัพยากรล้น/ขาดก่อนกดจบวัน
 
 ---
 

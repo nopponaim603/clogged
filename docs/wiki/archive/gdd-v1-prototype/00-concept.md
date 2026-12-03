@@ -167,5 +167,5 @@ flowchart TD
 
 ## Related Documents
 - Mechanics: [Core Mechanics](01-mechanics.md)
-- System Design: [System Design](../software/01-system-design.md)
-- Product Backlog: [Backlog](../agile/01-product-backlog.md)
+- System Design: [System Design](../../../software/01-system-design.md)
+- Product Backlog: [Backlog](../../../agile/01-product-backlog.md)

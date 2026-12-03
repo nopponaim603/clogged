@@ -1,5 +1,14 @@
 # Documentation Changelog — clogged
 
+## 2026-12-03 (Agile reset and modular refactor plan)
+
+- Cleared the active Agile queue and moved completed prototype stories plus incomplete or superseded scope into `docs/agile/user-stories/archives/` without converting unfinished work to done.
+- Added the [2026-W49 documentation reset](./agile/sprint-backlogs/2026-W49-documentation-reset.md) and assigned Ekarach to architecture documentation, randomness knowledge, and refactor preparation.
+- Rebuilt the [Product Backlog](./agile/01-product-backlog.md), [Sprint Planning](./agile/02-sprint-planning.md), and [Kanban Board](./agile/kanban.md) around the current December cycle.
+- Added [Unity V2 Modular Architecture](./software/08-unity-modular-architecture.md) with application services, domain data, dependency rules, randomness ownership, and a behavior-preserving migration sequence.
+- Added [Randomness in clogged](./wiki/development/randomness.md) covering gameplay and presentation randomness, seed and save limits, deterministic tests, and the first random-source extraction.
+- Updated project hubs and repaired links after story archival.
+
 ## 2026-11-25 (ยืนยันกฎจากการทบทวน A 0.2)
 
 - ยืนยันใช้ **KEY/BOX แยกกัน**, Fumble ทำให้ทุกคนในทริป Hurt, โบนัสส่ง 2 คน +25 และ Hard Success = `⌊SV / 2⌋`
@@ -135,7 +144,7 @@
 ## 2026-11-02 (รอบ 15)
 
 - **v0.38 (ปรับระบบให้ตรงสเปก help: Fumble + สถานะ Death)** — ตรวจสเปก help ที่จะเขียนใหม่ทั้งชุด เทียบกับโค้ดจริงแล้วแก้ 2 ข้อตามที่ตกลง (Core Item คงแบบเดิม, Sword เป็นแค่ไอคอน READY)
-  - **Fumble ใหม่:** เดิมถ้ำ Hard สุ่ม 1 คน **หายตัวถาวร** และถ้ำอื่นไม่มีอะไรเกิดขึ้น → ตอนนี้ **ยูนิตทุกคนที่เข้าทริป Hurt + ได้ trait เสียคนละ 1** ทุกถ้ำ ไม่มีใครตายจากการทอย ([GatherDispatchController.cs](../../Unity-Projects/Assets/V2/Scripts/Controllers/GatherDispatchController.cs))
+  - **Fumble ใหม่:** เดิมถ้ำ Hard สุ่ม 1 คน **หายตัวถาวร** และถ้ำอื่นไม่มีอะไรเกิดขึ้น → ตอนนี้ **ยูนิตทุกคนที่เข้าทริป Hurt + ได้ trait เสียคนละ 1** ทุกถ้ำ ไม่มีใครตายจากการทอย ([GatherDispatchController.cs](../Unity-Projects/Assets/V2/Scripts/Controllers/GatherDispatchController.cs))
     - `GatherDispatchResult`: `missingUnit` ถูกถอด, เพิ่ม `hurtUnits` + `traitRecipients` (list) และ `hurtUnit` เป็น read-only ตัวแรก; `ApplyKnownOutcome()` เป็น public seam ให้เทสต์บังคับ tier ได้
     - `DiceRollView` / `RunLogNarrator` / `RunStats` ปรับตาม (log ขึ้น "X was hurt." ทุกคน, popup ขึ้น "All N units were hurt")
   - **`UnitState.Missing` → `UnitState.Death`** (ค่า enum คงเดิม = 4, save เก่าโหลดได้): UI เปลี่ยน `X` → `D`, tooltip "DEATH", log "died.", หน้าจอจบเกม "CREW DEAD"; `DayEndReport.lostSignal` → `died`. **Death มาจาก starvation 3 stack เท่านั้น**
@@ -346,7 +355,7 @@
   - GDD v2.0: เขียน [00-concept](./gdd/00-concept.md), [01-mechanics](./gdd/01-mechanics.md), [02-narrative](./gdd/02-narrative.md), [03-art-direction](./gdd/03-art-direction.md), [04-audio-direction](./gdd/04-audio-direction.md) ใหม่ตามระบบ V2
   - ย้าย GDD v1.0 (Web Prototype) ไป [wiki/archive/gdd-v1-prototype](./wiki/archive/gdd-v1-prototype/README.md)
   - อัปเดต [index.md](./index.md)
-- **V2 Task Split (3 Developers)** — เพิ่ม [V2-TASK-OVERVIEW](./agile/user-stories/V2-TASK-OVERVIEW.md) (file ownership matrix, interface contracts, กติกาแก้ `Core.unity`), [US-V2-FACTORY-01](./agile/user-stories/US-V2-FACTORY-01.md), [US-V2-SCENE-01](./agile/user-stories/US-V2-SCENE-01.md), [US-V2-UI-01](./agile/user-stories/US-V2-UI-01.md); เพิ่ม section Unity V2 ใน [Product Backlog](./agile/01-product-backlog.md)
+- **V2 Task Split (3 Developers)** — เพิ่ม [V2-TASK-OVERVIEW](./agile/user-stories/archives/V2-TASK-OVERVIEW.md) (file ownership matrix, interface contracts, กติกาแก้ `Core.unity`), [US-V2-FACTORY-01](./agile/user-stories/archives/US-V2-FACTORY-01.md), [US-V2-SCENE-01](./agile/user-stories/archives/US-V2-SCENE-01.md), [US-V2-UI-01](./agile/user-stories/archives/US-V2-UI-01.md); เพิ่ม section Unity V2 ใน [Product Backlog](./agile/01-product-backlog.md)
 
 ## 2026-08-21
 
@@ -359,7 +368,7 @@
 
 - **Task & Progress Tracker Weekly Report (W32)**:
   - Generated [weekly-2026-W32.md](./agile/reports/weekly/weekly-2026-W32.md) under `docs/agile/reports/weekly/` using the `task-tracker` skill.
-  - Updated User Stories status: [US-TIME-02](./agile/user-stories/US-TIME-02.md) (🟢 DONE), [US-MISSION-02](./agile/user-stories/US-MISSION-02.md) (🟢 DONE), [US-BASE-02](./agile/user-stories/US-BASE-02.md) (🟢 DONE).
+  - Updated User Stories status: [US-TIME-02](./agile/user-stories/archives/US-TIME-02.md) (🟢 DONE), [US-MISSION-02](./agile/user-stories/archives/US-MISSION-02.md) (🟢 DONE), [US-BASE-02](./agile/user-stories/archives/US-BASE-02.md) (🟢 DONE).
   - Updated [Product Backlog](./agile/01-product-backlog.md), [Sprint 01 Backlog](./agile/sprint-backlogs/sprint-01.md), [Report Backlog](./agile/05-report-backlog.md), [Kanban Board](./agile/kanban.md), and [Index](./index.md).
 
 ## 2026-08-07
@@ -373,12 +382,12 @@
 
 
 - **Game Loop Audit & User Story Breakdown** — Audit `prototype_resource_game` against [gdd/00-concept.md](./gdd/00-concept.md):
-  - Created [US-TIME-02.md](./agile/user-stories/US-TIME-02.md) — Day Cycle Bug Fix & Clean State Reset
-  - Created [US-MISSION-02.md](./agile/user-stories/US-MISSION-02.md) — Collaborative Mission System
-  - Created [US-BASE-02.md](./agile/user-stories/US-BASE-02.md) — Night Phase Base Defense & Escalation
-  - Created [US-FOOD-02.md](./agile/user-stories/US-FOOD-02.md) — Starvation & Crew Health Decay
-  - Created [US-MAP-01.md](./agile/user-stories/US-MAP-01.md) — Dynamic Map Generation & Difficulty Scaling
-  - Created [US-EQUIP-01.md](./agile/user-stories/US-EQUIP-01.md) — Equipment Crafting & Perk Synergy
+  - Created [US-TIME-02.md](./agile/user-stories/archives/US-TIME-02.md) — Day Cycle Bug Fix & Clean State Reset
+  - Created [US-MISSION-02.md](./agile/user-stories/archives/US-MISSION-02.md) — Collaborative Mission System
+  - Created [US-BASE-02.md](./agile/user-stories/archives/US-BASE-02.md) — Night Phase Base Defense & Escalation
+  - Created [US-FOOD-02.md](./agile/user-stories/archives/US-FOOD-02.md) — Starvation & Crew Health Decay
+  - Created [US-MAP-01.md](./agile/user-stories/archives/US-MAP-01.md) — Dynamic Map Generation & Difficulty Scaling
+  - Created [US-EQUIP-01.md](./agile/user-stories/archives/US-EQUIP-01.md) — Equipment Crafting & Perk Synergy
   - Updated [01-product-backlog.md](./agile/01-product-backlog.md) with updated status and links
 
 ## 2026-07-30

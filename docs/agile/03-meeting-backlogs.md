@@ -1,8 +1,10 @@
 # Meeting Backlogs Hub — clogged
 
-**Last Updated:** 2026-07-13
+**Last Updated:** 2026-12-03
 
 รายการ meeting notes ทั้งหมด เรียงจากล่าสุด
+
+These records are historical. The 2026-07-13 entry is a blank draft, not active meeting scope.
 
 | Date | Topic | Key Outcome |
 |---|---|---|

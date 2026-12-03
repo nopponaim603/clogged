@@ -17,10 +17,12 @@ As a developer, I want a verified refactor handoff so that the first code change
 3. [ ] Gameplay randomness is the first shared coupling considered for extraction.
 4. [ ] The plan preserves serialized Unity component names and script GUIDs until scene migration has direct proof.
 5. [ ] The first implementation story is small enough to verify in one pass.
+6. [ ] Every unchecked item in the archived V2 stories is either reopened as a new story, rejected with a reason, or linked to existing verified behavior.
 
 ## Technical tasks
 
 - [ ] Produce a dependency map for the first extraction.
+- [ ] Triage the remaining criteria from archived V2 factory, scene, and UI stories.
 - [ ] Record current behavior that the refactor must preserve.
 - [ ] Define verification and rollback steps.
 - [ ] Create the next implementation story from the accepted first unit.

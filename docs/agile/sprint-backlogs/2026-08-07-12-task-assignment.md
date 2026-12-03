@@ -72,4 +72,4 @@ Decision Gate เดิมกำหนด 2026-08-09 — ระยะนี้�
 
 - [Sprint 01 Plan](./sprint-01.md)
 - [Product Backlog](../01-product-backlog.md)
-- [Progress Report 2026-08-07](../report-logs/2026-08-07-sprint-01-progress-report.md)
+- [Progress Report 2026-08-07](../reports/2026-08-07-sprint-01-progress-report.md)

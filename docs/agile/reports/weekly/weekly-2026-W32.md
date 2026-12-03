@@ -1,9 +1,9 @@
 # Weekly Progress Report: สัปดาห์ที่ 32 (03 ส.ค. 2026 – 09 ส.ค. 2026)
 
-**Project:** clogged  
-**Sprint:** [Sprint 01: Prototype / Vertical Slice](../../sprint-backlogs/sprint-01.md) (2026-07-13 → 2026-08-09)  
-**Date:** 2026-08-08  
-**Author:** ทีมพัฒนา clogged & Antigravity AI Assistant  
+**Project:** clogged
+**Sprint:** [Sprint 01: Prototype / Vertical Slice](../../sprint-backlogs/sprint-01.md) (2026-07-13 → 2026-08-09)
+**Date:** 2026-08-08
+**Author:** ทีมพัฒนา clogged & Antigravity AI Assistant
 
 ---
 
@@ -17,14 +17,14 @@
 
 - 🟢 **Phaser Core Loop Implementation (`prototype_resource_game/`)**:
   - พัฒนาและเชื่อมต่อ `DayScene.ts`, `TravelScene.ts`, `NightScene.ts`, `BootScene.ts`, `MenuScene.ts`, `ResultPopup.ts`, `SpeedControl.ts`, `TimeSystem.ts` เข้าด้วยกันเป็นเกมลูปที่ครบวงจร
-  - แก้ไขปัญหา Day Cycle Bug (วันนับข้าม 2 วัน) และปรับปรุงระบบ Clean State Reset เมื่อเริ่มเกมใหม่สำเร็จ ([US-TIME-02](../../user-stories/US-TIME-02.md))
-  - พัฒนาระบบ Multi-crew Collaborative Missions คำนวณ Combined Proficiency และเพิ่ม Travel Phase Visuals ([US-MISSION-02](../../user-stories/US-MISSION-02.md))
-  - เพิ่มระบบ Night Defense, Monster Spawner และ Base Damage Calculation ([US-BASE-02](../../user-stories/US-BASE-02.md))
+  - แก้ไขปัญหา Day Cycle Bug (วันนับข้าม 2 วัน) และปรับปรุงระบบ Clean State Reset เมื่อเริ่มเกมใหม่สำเร็จ ([US-TIME-02](../../user-stories/archives/US-TIME-02.md))
+  - พัฒนาระบบ Multi-crew Collaborative Missions คำนวณ Combined Proficiency และเพิ่ม Travel Phase Visuals ([US-MISSION-02](../../user-stories/archives/US-MISSION-02.md))
+  - เพิ่มระบบ Night Defense, Monster Spawner และ Base Damage Calculation ([US-BASE-02](../../user-stories/archives/US-BASE-02.md))
 
 - 🟢 **Unity 2D Production Framework (`Unity-Projects/Assets/Night/VS/`)**:
   - สร้างโครงสร้าง C# Class สำหรับการต่อสู้ในฉากกลางคืน:
-    - **Enemy System**: [EnemyManager.cs](file:///C:/Users/noppon/source/01-DG/clogged/Unity-Projects/Assets/Night/VS/Enemy/EnemyManager.cs), [EnemySpawner.cs](file:///C:/Users/noppon/source/01-DG/clogged/Unity-Projects/Assets/Night/VS/Enemy/EnemySpawner.cs), [EnemyMove&Attack.cs](file:///C:/Users/noppon/source/01-DG/clogged/Unity-Projects/Assets/Night/VS/Enemy/EnemyMove%26Attack.cs), [EnemyHealth.cs](file:///C:/Users/noppon/source/01-DG/clogged/Unity-Projects/Assets/Night/VS/Enemy/EnemyHealth.cs)
-    - **Player & Defense System**: [Turret.cs](file:///C:/Users/noppon/source/01-DG/clogged/Unity-Projects/Assets/Night/VS/PlayerUnit/Turret.cs), [PlayerUnit.cs](file:///C:/Users/noppon/source/01-DG/clogged/Unity-Projects/Assets/Night/VS/PlayerUnit/PlayerUnit.cs), [BaseHealth.cs](file:///C:/Users/noppon/source/01-DG/clogged/Unity-Projects/Assets/Night/VS/PlayerUnit/BaseHealth.cs), [PlayerHealth.cs](file:///C:/Users/noppon/source/01-DG/clogged/Unity-Projects/Assets/Night/VS/PlayerUnit/PlayerHealth.cs)
+    - **Enemy System**: [EnemyManager.cs](../../../../Unity-Projects/Assets/Night/VS/Enemy/EnemyManager.cs), [EnemySpawner.cs](../../../../Unity-Projects/Assets/Night/VS/Enemy/EnemySpawner.cs), [EnemyMove&Attack.cs](../../../../Unity-Projects/Assets/Night/VS/Enemy/EnemyMove%26Attack.cs), [EnemyHealth.cs](../../../../Unity-Projects/Assets/Night/VS/Enemy/EnemyHealth.cs)
+    - **Player & Defense System**: [Turret.cs](../../../../Unity-Projects/Assets/Night/VS/PlayerUnit/Turret.cs), [PlayerUnit.cs](../../../../Unity-Projects/Assets/Night/VS/PlayerUnit/PlayerUnit.cs), [BaseHealth.cs](../../../../Unity-Projects/Assets/Night/VS/PlayerUnit/BaseHealth.cs), [PlayerHealth.cs](../../../../Unity-Projects/Assets/Night/VS/PlayerUnit/PlayerHealth.cs)
 
 - 🟢 **Agile Governance & Roadmap Refinement (`docs/agile/`)**:
   - อัปเดต [Sprint Planning Overview](../../02-sprint-planning.md) เพิ่ม Roadmap Milestone M2 Presentable Playable Loop พร้อม Mermaid Gantt Chart
@@ -58,10 +58,10 @@
    - **สิ่งที่ขาด**: Unity C# ฝั่ง Day Phase (`Assets/Day/Scripts/GameManager.cs`) ยังไม่ได้เชื่อมต่อ Scene Switcher เข้ากับ Night Scene (`SampleScene.unity`) อย่างอัตโนมัติ
    - **ผลกระทบ**: ไม่สามารถวิ่ง Playable Loop ครบวงรอบบน Unity Engine ได้ในปัจจุบัน
    - **Action Item**: รวม `ShipDaySceneBootstrap.cs` และ `NightGameManager.cs` ใน Sprint 2a
-2. **Food Shortage Debuff Mechanics ([US-FOOD-02](../../user-stories/US-FOOD-02.md))**:
+2. **Food Shortage Debuff Mechanics ([US-FOOD-02](../../user-stories/archives/US-FOOD-02.md))**:
    - **สิ่งที่ขาด**: สถานะ `Starving` ยังตัดเพียง HP และทรัพยากร แต่ยังไม่ได้หัก Stat Speed / Proficiency 30–50% ใน Phaser
    - **Action Item**: สมบูรณ์ระบบหัก Stat ในสัปดาห์ถัดไป
-3. **Proactive Resource Warning UI ([US-WARN-01](../../user-stories/US-WARN-01.md))**:
+3. **Proactive Resource Warning UI ([archived backlog item](../../01-product-backlog.md#archived-work))**:
    - **สิ่งที่ขาด**: การแจ้งเตือนเตือนผู้เล่นล่วงหน้าก่อนกดจบวันเรื่องทรัพยากรล้น/ขาดแคลน
    - **Action Item**: เพิ่ม Notification Badge บน UI ในสปรินท์ถัดไป
 
@@ -73,7 +73,7 @@
    - ดำเนินการทดสอบ Playtest Core Loop ใน Phaser ร่วมกันในทีม เพื่อยืนยัน Decision Gate ของ Sprint 01
 2. **Unity Scene Flow Integration (Phase 2a - Week 7)**:
    - เชื่อมต่อ `GameManager.cs` ระหว่าง `ShipDay` Scene และ `Night` Scene บน Unity
-3. **Complete Starvation Debuff ([US-FOOD-02](../../user-stories/US-FOOD-02.md))**:
+3. **Complete Starvation Debuff ([US-FOOD-02](../../user-stories/archives/US-FOOD-02.md))**:
    - ปรับปรุงการคำนวณ Debuff ความเร็วและวุฒิภาวะเมื่อขาดอาหาร
 4. **README & Technical Doc Polish**:
    - ปรับปรุงเอกสารหน้าแรก (`README.md`) ให้ครอบคลุมทั้ง Phaser Prototype และ Unity C# Project Architecture

@@ -1,7 +1,8 @@
 # clogged (Unity V2) — Class Diagram
 
-**Version:** 4.0 | **Last Updated:** 2026-10-30
+**Version:** 5.0 | **Last Updated:** 2026-12-03
 > สร้างจากโค้ดจริงใน `Unity-Projects/Assets/V2/Scripts/` — ภาพรวมระบบและ flow ดูที่ [Unity V2 System Design](04-unity-system-design.md)
+> The target ownership model and migration dependencies are defined in [Unity V2 Modular Architecture](08-unity-modular-architecture.md).
 > **v3.0:** อัปเดตหลัง UI redesign P0–P5 — `BaseWorkPanel`/`ScoutWalkerView` ถูกลบแล้ว, เพิ่ม `SkillTriggerPanel`/`SkillFlowController`/`CharacterHandPanel`/`DispatchActionPanel`/`LogMessagePanel`/`RunLogNarrator`/`EndDayTrigger`/`RunLog`
 
 ## 1. Layer Overview

@@ -1,7 +1,8 @@
-﻿# clogged (Unity V2) — Core Scene Hierarchy
+# clogged (Unity V2) — Core Scene Hierarchy
 
-**Version:** 4.0 | **Last Updated:** 2026-10-30
+**Version:** 5.0 | **Last Updated:** 2026-12-03
 > อธิบาย Hierarchy ทั้งหมดของ `Unity-Projects/Assets/V2/Scenes/Core.unity` — ตรวจจาก `unity command scene.get_hierarchy` ของ scene จริง
+> Scene ownership, module contracts, and the refactor sequence are defined in [Unity V2 Modular Architecture](08-unity-modular-architecture.md). This hierarchy remains a serialized-scene reference, not the target state boundary.
 > ตรรกะของแต่ละระบบดู [Unity V2 System Design](04-unity-system-design.md) · class ดู [Unity V2 Class Diagram](05-unity-class-diagram.md) · layout/UI ล่าสุดดู [UI Layout Redesign](07-unity-v2-ui-layout-redesign.md)
 
 ## 1. ภาพรวม
@@ -313,5 +314,5 @@ GameObject ลูกแต่ละตัวถือ singleton 1 ตัว ไ�
 - [Unity V2 System Design](04-unity-system-design.md)
 - [Unity V2 Class Diagram](05-unity-class-diagram.md)
 - [UI Layout Redesign (P0–P5)](07-unity-v2-ui-layout-redesign.md)
-- [V2 Task Overview](../agile/user-stories/V2-TASK-OVERVIEW.md)
+- [V2 Task Overview](../agile/user-stories/archives/V2-TASK-OVERVIEW.md)
 - [GDD Mechanics](../gdd/01-mechanics.md)

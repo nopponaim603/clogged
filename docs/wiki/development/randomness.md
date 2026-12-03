@@ -22,7 +22,6 @@ Gameplay randomness can change run state, an outcome, loot, unit traits, injurie
 | Trait recipient | `GatherDispatchController` | Chooses one selected unit | Changes roster state |
 | Failure injury victim | `GatherDispatchController` | Chooses one selected unit | Changes unit state |
 | Trait name | `TraitLibrary.CreateRandom` | Chooses an unowned name, or any name if the pool is exhausted | Adds a trait name |
-| Core Item variant | `RunResources.ResetRun` | Chooses orange or yellow | Saved in run data |
 
 The GDD defines the gameplay rules in [Send-to-Gather](../../gdd/01-mechanics.md#4-send-to-gather--การออกสำรวจ). The current Hard Success implementation remains a known behavior mismatch. The GDD says `floor(SV / 2)`, while `GatherResolver.HardSuccessThreshold` currently uses `SV / 3`. Resolve that as an explicit behavior decision before changing code.
 
@@ -35,6 +34,7 @@ Presentation randomness may change what the player sees or hears, but it must no
 | Dice animation | `DiceRollView` | Rotation, bounce frequency, and temporary displayed digits |
 | Run music | `AudioDirector` | Selects one background track at run start |
 | Win sting | `AudioDirector` | Selects one of two win clips |
+| Core Item variant | `RunResources.ResetRun` | Chooses orange or yellow art for the same saved goal | Saved presentation data |
 
 Run music selection is saved, so continuing a run keeps the selected track. The saved index is presentation data. It belongs in persistence for audio continuity, but it must not share or advance the gameplay random source.
 
@@ -58,9 +58,9 @@ public interface IGameplayRandom
 }
 ```
 
-`GatherResolver`, gather outcome selection, trait selection, and Core Item variant selection should use `IGameplayRandom`.
+`GatherResolver`, gather outcome selection, and trait selection should use `IGameplayRandom`.
 
-Keep `UnityEngine.Random` for dice animation, audio, and other cosmetic effects until a separate presentation random source is needed.
+Keep `UnityEngine.Random` for the Core Item art variant, dice animation, audio, and other cosmetic effects until a separate presentation random source is needed.
 
 ## Seed model
 
@@ -73,7 +73,6 @@ The following values must use the same seeded stream in a defined order:
 3. Trait grant checks and recipient selection.
 4. Injury victim selection.
 5. Trait-name selection.
-6. Core Item variant selection when a new run starts.
 
 Save the seed and the random stream state if exact continuation is a requirement. Saving only the seed restarts the sequence from the beginning and does not reproduce a resumed run.
 
@@ -127,7 +126,7 @@ Keep the override at the input boundary. A gameplay test should inject a roll or
 1. Add characterization checks for the current D100 and tier behavior.
 2. Add `IGameplayRandom` without changing call order.
 3. Inject the gameplay random source into `GatherResolver` and gather outcome selection.
-4. Move trait and Core Item variant selection behind the same run-owned source.
+4. Move trait selection behind the same run-owned source.
 5. Add seed and random-state fields to save data only after continuation tests exist.
 6. Replace the one-shot global tutorial override with an explicit injected roll source.
 7. Keep presentation randomness independent.

@@ -33,6 +33,8 @@ An item enters the active queue only when it has:
 
 ### Completed
 
+These prototype stories are historically complete. Their checked criteria and cited implementation are the available evidence; the current reset did not rerun the archived Phaser runtime.
+
 - [US-CREW-01](./user-stories/archives/US-CREW-01.md)
 - [US-MISSION-01](./user-stories/archives/US-MISSION-01.md)
 - [US-TIME-01](./user-stories/archives/US-TIME-01.md)
@@ -49,6 +51,8 @@ An item enters the active queue only when it has:
 - [US-V2-SCENE-01](./user-stories/archives/US-V2-SCENE-01.md), partially implemented V2 work pending verification
 - [US-V2-UI-01](./user-stories/archives/US-V2-UI-01.md), partially implemented V2 work pending verification
 - [V2 Task Overview](./user-stories/archives/V2-TASK-OVERVIEW.md), historical ownership and interface allocation
+
+No functional V2 criteria were reopened as part of the documentation reset. [US-REFAC-01](./user-stories/US-REFAC-01.md) must triage the remaining criteria and create new current stories before implementation resumes.
 
 ## Source documents
 

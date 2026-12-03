@@ -1,12 +1,13 @@
-﻿# clogged (Unity V2) — System Design
+# clogged (Unity V2) — System Design
 
-**Version:** 4.0 | **Last Updated:** 2026-10-30
+**Version:** 5.0 | **Last Updated:** 2026-12-03
 > สร้างจากการอ่านโค้ดจริงใน `Unity-Projects/Assets/V2/` (scene `V2/Scenes/Core.unity`) — เป็น **ระบบหลักปัจจุบัน** ของเกมใน Unity
+> Current modular boundaries and the safe refactor order are defined in [Unity V2 Modular Architecture](08-unity-modular-architecture.md). Use that document before changing runtime structure.
 > เอกสาร [01](01-system-design.md) / [02](02-class-diagram.md) / [03](03-class-design.md) อธิบาย Web Prototype (Phaser) ซึ่งเป็นระยะที่ 1 — เก็บไว้เป็นข้อมูลอ้างอิง
 
 ## 0. สรุปเกม V2 ในหนึ่งย่อหน้า
 
-ผู้เล่นมี **ยูนิตคงที่ 4 ตัว** (Ann, Boon, Cia, Dan) และต้องหา **Core Item** ให้ได้ภายใน **7 วัน** ในแต่ละวัน ยูนิตใช้ **AP (3/วัน)** ไปทำ 2 อย่าง: **ส่งออกสำรวจ (Send-to-Gather)** ไปยังถ้ำบนแมป (Easy/Normal/Hard) ซึ่งตัดสินผลด้วย **ทอย D100 แบบ roll-under** หรือ **ทำงานในฐาน (Base Work)** — ทำอาหาร / รักษา / Workshop ทำยา เมื่อกด **End Day** ทุกคนที่อยู่ในฐานต้องกินอาหารคนละ 1 ใครไม่ได้กินจะสะสม **Starvation stack** (+1 AP cost ต่อ stack, ครบ 3 = หายตัว) Core Item มี 2 ชิ้น (A = ชิ้นใช้ escape, B = กุญแจ) ดรอป**อิสระจากกัน ไม่มีลำดับ** โดยทอยเฉพาะทริปที่ออกมาเป็น **Hard Success** ตาม `coreItemChancePercent` ของโซน (Easy 0% · Normal 5% · Hard 15%) — ได้ครบทั้ง 2 = ชนะทันที
+ผู้เล่นมี **ยูนิตคงที่ 4 ตัว** (Ann, Boon, Cia, Dan) และต้องหา **Core Item** ให้ได้ภายใน **7 วัน** ในแต่ละวัน ยูนิตใช้ **AP (3/วัน)** ไปทำ 2 อย่าง: **ส่งออกสำรวจ (Send-to-Gather)** ไปยังถ้ำ Easy/Normal/Hard ซึ่งตัดสินผลด้วย **ทอย D100 แบบ roll-under** หรือ **ทำงานในฐาน (Base Work)** — ทำอาหาร / รักษา / Workshop ทำยา เมื่อกด **End Day** ทุกคนที่อยู่ในฐานต้องกินอาหารคนละ 1 ใครไม่ได้กินจะสะสม **Starvation stack** (+1 AP cost ต่อ stack, ครบ 3 = หายตัว) Core Item มี 2 ชิ้น (BOX และ KEY) Normal Hard Success ให้ KEY, Hard Hard Success ให้ BOX, และ natural 1 เมื่อ SV อย่างน้อย 80 ให้ชิ้นที่ยังขาด — ได้ครบทั้ง 2 = ชนะทันที
 
 ## 1. Project Structure
 
@@ -67,12 +68,16 @@ Unity-Projects/Assets/V2/
 
 ### 2.1 Scene ของ V2
 
-V2 มี **scene เดียว** คือ `Core.unity` ไม่มีการโหลด scene (`SceneManager`) ระหว่างเล่น — การเปลี่ยน "ช่วง" ของเกมเกิดขึ้นใน scene เดียวผ่านการคลิกที่ DayFrame (= จบวัน) และ panel ต่างๆ
+V2 มี 3 flow scenes: `MainMenu.unity`, `Tutorial.unity`, และ `Core.unity` โดย `SceneFlow` โหลด scene ผ่าน `SceneManager` เมื่อเริ่มรัน ต่อจากเซฟ เข้าบทสอน และกลับเมนู. การเล่นหนึ่งรันของ `Core.unity` ยังเป็น scene เดียว.
 
 ```mermaid
 flowchart LR
-    Core["Core.unity<br/>(ทั้ง run อยู่ใน scene นี้)"]
-    Core -->|"OnRunEnded (Win / Lose)"| End["ยังไม่มีหน้าจอจบเกม<br/>(ดู §6)"]
+    Menu["MainMenu.unity"] -->|New / Continue| Core["Core.unity"]
+    Menu -->|Help tutorial| Tutorial["Tutorial.unity"]
+    Tutorial -->|Start game| Core
+    Core -->|OnRunEnded| Result["RunResultView"]
+    Result -->|Retry / Menu| Menu
+    Core -->|Main menu| Menu
 ```
 
 **Hierarchy ของ `Core.unity`** (GameObject → component)
@@ -130,7 +135,7 @@ stateDiagram-v2
 
 โฟลเดอร์ `Assets/Day/` และ `Assets/Night/` เป็นระบบ Unity รุ่นก่อน (ส.ค. 2026): `ShipDay.unity` ↔ `Night.unity` สลับกันด้วย `GameManager.GoToNight()` / `GoToShip()` และฉากป้องกันฐานกลางคืน (`NightGameManager`, `WaveManager`, `Turret`) **V2 ไม่ได้ใช้โค้ดเหล่านี้** — ไม่มีระบบกลางคืนใน V2
 
-> ⚠️ `ProjectSettings/EditorBuildSettings.asset` ยังชี้ไปที่ scene legacy (`Setup` — ไฟล์ไม่มีอยู่แล้ว, `ShipDay`, `Night`, `NPCtest`) และ **ไม่มี `V2/Scenes/Core.unity`** ต้องเพิ่มก่อน build
+`ProjectSettings/EditorBuildSettings.asset` includes the current V2 `MainMenu`, `Core`, and `Tutorial` scenes.
 
 ## 3. Subsystem Breakdown
 
@@ -198,11 +203,13 @@ stateDiagram-v2
 | Tier | เงื่อนไข | ผล (`GatherDispatchController.ApplyOutcome`) |
 |---|---|---|
 | Fumble | SV < 50: ทอย 96–100 · SV ≥ 50: ทอย 100 | ไม่ได้ของ; **ยูนิตทุกคนที่ไป Hurt + ได้ trait เสียคนละ 1** (ไม่มีใครตายจากการทอย) |
-| Hard Success | ทอย ≤ ⌊SV/3⌋ | main loot เต็ม + bonus 1 อย่าง; trait ดี 50%; ความคืบหน้า Core Item |
+| Hard Success | implementation ปัจจุบัน: ทอย ≤ ⌊SV/3⌋ | main loot เต็ม + bonus 1 อย่าง; trait ดี 50%; ความคืบหน้า Core Item |
 | Regular | ทอย ≤ SV | main loot เต็ม |
 | Failure | ทอย > SV | main loot ครึ่ง (ปัดลง — Normal ได้ 0); สุ่ม 1 คน **Hurt**; trait เสีย 50% |
 
 `TraitLibrary.CreateRandom` เลือกชื่อ trait ที่ยูนิตยังไม่มีก่อน ชื่อเป็น flavor ล้วน ผลจริงคือ ±10 ตาม polarity
+
+> GDD ปัจจุบันกำหนด Hard Success ที่ `floor(SV / 2)`. ค่า `/3` ด้านบนบันทึก implementation ปัจจุบันเพื่อคุม behavior ระหว่าง refactor. แยกการแก้กฎนี้เป็น feature task ไม่รวมใน structural refactor.
 
 ### GatherDispatchController — ส่งสำรวจ
 `CanDispatch(zone, units, out reason)` ตรวจ 1–2 คน, `CanBeSentGathering`, AP พอ และ **Sword พอ** (1 ต่อคน) → `Dispatch()` หัก AP **เต็มจำนวนต่อคน** (ไปคู่ไม่หาร), `TrySpendSword()` ต่อคน, ตั้ง `Away` → ทอย → ใช้ผล → คนที่ยัง `Away` กลับเป็น `Idle`/`Resting` → ยิง `OnGatherResolved` และคืน `GatherDispatchResult`
@@ -418,18 +425,19 @@ sequenceDiagram
 | `MapNodeView.OnAnyNodeClicked(view)` (static) | คลิกจุดบนแมป | `GatherMapController` |
 | `GatherMapController.OnSelectionChanged(node)` | เลือก/ยกเลิกถ้ำ (คลิกซ้ำ = ยกเลิก) | `GatherDispatchPanel` (log ต้นทุนถ้ำ) |
 
-## 6. Known Gaps / Technical Debt (อัปเดต 2026-10-28)
+## 6. Known gaps and refactor constraints
 
-- **ไม่มีหน้าจอจบเกม** — `RunLogNarrator` เขียน log ตอนจบแล้ว แต่ยังไม่มี panel สรุปผล/ปุ่มเริ่มใหม่; `EndDayTrigger` แค่ไม่ทำงานต่อ
-- **ปุ่มให้อาหาร (`StarvationController`) ยังไม่มี UI** — ระบบลด starvation stack จึงยังเล่นไม่ได้
-- **ไม่มี `TripInProgress` / เวลาเดินทางแล้ว** — `ConfirmTrip` resolve ในเฟรมเดียว จึงไม่ต้องล็อก UI ระหว่างทริปอีก
-- **สถานะ `Away` เป็นของยุคเก่า** — `Dispatch()` resolve ทันที ยูนิตไม่เคยค้างเป็น `Away` ข้ามเฟรม; เงื่อนไข "ข้าม Away" ใน `DayManager`/`StatusBarView` จึงยังไม่ทำงานจริง
-- **Build Settings ไม่มี `Core.unity`** และยังอ้าง `Setup.unity` ที่ไม่มีไฟล์แล้ว
-- `GatherUI` (เดิมชื่อ `TestDispatch`) เป็นที่อยู่ของ `GatherDispatchPanel` — ชื่อ object ยังเป็น legacy footprint
-- `DiceRollView` ต่อเข้า flow แล้ว (รอบ 5): สร้างเองผ่าน `EnsureExists()` มี canvas ของตัวเอง (`sortingOrder = 500`) และแสดงผลหลัง `ConfirmTrip` — ดู §8.9 ของ [UI layout](07-unity-v2-ui-layout-redesign.md)
-- `SkillTriggerPanel` มี `Count` บนปุ่ม Heal ที่ไม่ถูกใช้ (โครงสร้างมาจาก prefab ร่วม) — ลบได้ถ้าต้องการ
-- Aptitude `Speed/Endurance/Gathering/Combat` ยังไม่มีผลต่อกลไกใด
-- ไม่มี save/load — state ทั้งหมดอยู่ใน memory ของ scene เดียว
+- `RunResources`, `UnitManager`, and controllers still expose scene-owned mutable state through static `Instance` access.
+- `GatherDispatchController` mixes gameplay randomness, outcome application, statistics, events, and immediate outcome checks.
+- `BaseWorkController` mixes preview, mutation, statistics, audio, and completion events.
+- `SkillFlowController` is a presentation component but owns domain-relevant pending action data.
+- Gameplay randomness and presentation randomness both use `UnityEngine.Random`.
+- `SaveSystem` reads several live singletons. A save DTO and one completed restore boundary are needed before state ownership moves.
+- `Away` exists in the unit state model, but gather resolution currently completes in the same frame.
+- The current Hard Success threshold differs from the GDD (`SV / 3` in code and `SV / 2` in the GDD).
+- Unity class and script GUID compatibility must remain stable until scene and prefab migration has direct verification.
+
+Use [Unity V2 Modular Architecture](08-unity-modular-architecture.md) for the approved service boundaries, command shapes, and first refactor slice.
 
 ## Related Documents
 - [Unity V2 Class Diagram](05-unity-class-diagram.md)
