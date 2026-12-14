@@ -1,5 +1,12 @@
 # Documentation Changelog — clogged
 
+## 2026-12-14 (Randomness research documentation)
+
+- Added an entry page for [Randomness, Dice, Cards, and Game Design](./Randomness,%20Dice,%20Cards,%20and%20Game%20Design/README.md).
+- Linked the new documentation set from the [Project Index](./index.md) and [Project Wiki](./wiki/wiki.md).
+- Added version metadata and navigation links to the randomness overview, distribution reference, and Drop vs Multiple Rolls comparison.
+- Embedded all nine generated charts in the comparison document so they render on GitHub and in Markdown viewers.
+
 ## 2026-12-03 (Agile reset and modular refactor plan)
 
 - Cleared the active Agile queue and moved completed prototype stories plus incomplete or superseded scope into `docs/agile/user-stories/archives/` without converting unfinished work to done.

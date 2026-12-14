@@ -2,7 +2,7 @@
 
 **Project:** clogged
 **Status:** Active | **Current Cycle:** [2026-W49 Documentation Reset](./agile/sprint-backlogs/2026-W49-documentation-reset.md)
-**Last Updated:** 2026-12-03 | **Knowledge Hub:** [Project Wiki](./wiki/wiki.md)
+**Last Updated:** 2026-12-14 | **Knowledge Hub:** [Project Wiki](./wiki/wiki.md)
 
 > ⚠️ GDD อัปเดตเป็น **v2.0 (Unity V2)** — อ้างอิงระบบจริงใน `Unity-Projects/Assets/V2/` ดู [Design Evolution](./gdd/00-concept.md#5-design-evolution) · GDD v1.0 ของ Web Prototype ย้ายไป [archive](./wiki/archive/gdd-v1-prototype/README.md)
 
@@ -45,6 +45,7 @@
 
 ## 📚 Resources & Guidelines
 - [Project Wiki](./wiki/wiki.md) - Central knowledge hub and logs
+- [Randomness, Dice, Cards, and Game Design](./Randomness,%20Dice,%20Cards,%20and%20Game%20Design/README.md) — เอกสารอ้างอิงด้านความสุ่ม Distribution และการทอยลูกเต๋า
 - [Unity Script Reverse Engineering](./wiki/reverse-engineering/README.md) - Script map, call sites, scene/prefab bindings และ AgentScripts dependencies
 - [Testing Guidelines](./wiki/guidelines/system-test-guideline.md)
 - [Randomness in clogged](./wiki/development/randomness.md) — gameplay rolls, presentation randomness, save behavior, and deterministic tests

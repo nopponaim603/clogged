@@ -1,6 +1,6 @@
 # 🌐 clogged — Knowledge Wiki
 
-**Last Updated:** 2026-12-03 | **Maintained by:** ทีม clogged
+**Last Updated:** 2026-12-14 | **Maintained by:** ทีม clogged
 
 ## 🎯 Quick Access
 - **Concept & Architecture:** [GDD Concept](../gdd/00-concept.md)
@@ -15,6 +15,7 @@
 
 ### 📚 Development
 - [Randomness in clogged](development/randomness.md) — gameplay randomness, presentation randomness, seeds, saves, and deterministic tests
+- [Randomness, Dice, Cards, and Game Design](../Randomness,%20Dice,%20Cards,%20and%20Game%20Design/README.md) — หลักการออกแบบความสุ่ม การกระจายตัว และกราฟเปรียบเทียบวิธีทอยลูกเต๋า
 - [Unity V2 Modular Architecture](../software/08-unity-modular-architecture.md) — module boundaries, public contracts, dependency direction, and refactor sequence
 - [Google Drive Resource Index](google-drive-index.md) — รวม link ทุกเอกสาร Google Drive ของโปรเจกต์ (Draft, GDD, Core Loop, Drive Folders)
 - [Unity Script Reverse Engineering](reverse-engineering/README.md) — Script map, scene/prefab call sites และความสัมพันธ์ระหว่าง `Assets` กับ `AgentScripts`
