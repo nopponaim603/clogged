@@ -1,7 +1,7 @@
 # User Story: US-MISSION-01 - Gather / Search / Hunt Missions
 
 **Status:** ✅ Done (in prototype)
-**Epic:** [Product Backlog](../01-product-backlog.md)
+**Epic:** [Product Backlog](../../01-product-backlog.md)
 **Owner:** TBD
 
 ---
@@ -29,6 +29,6 @@
 ---
 
 ## 🔗 Related Files
-- Backlog: [Product Backlog](../01-product-backlog.md)
-- GDD: [Mechanics — Mission System](../../../wiki/archive/gdd-v1-prototype/01-mechanics.md#mission-system)
-- Software: [System Design — MissionSystem](../../software/01-system-design.md)
+- Backlog: [Product Backlog](../../01-product-backlog.md)
+- GDD: [Mechanics — Mission System](../../../wiki/archive/gdd-v1-prototype/01-mechanics.md#phase-2-mission-execution)
+- Software: [System Design — MissionSystem](../../../software/01-system-design.md)

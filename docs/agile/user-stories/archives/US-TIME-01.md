@@ -1,7 +1,7 @@
 # User Story: US-TIME-01 - Day/Night Cycle
 
 **Status:** ✅ Done (in prototype)
-**Epic:** [Product Backlog](../01-product-backlog.md)
+**Epic:** [Product Backlog](../../01-product-backlog.md)
 **Owner:** TBD
 
 ---
@@ -27,5 +27,5 @@
 ---
 
 ## 🔗 Related Files
-- Backlog: [Product Backlog](../01-product-backlog.md)
-- GDD: [Mechanics — Time/Day-Night System](../../../wiki/archive/gdd-v1-prototype/01-mechanics.md#time--day-night-system)
+- Backlog: [Product Backlog](../../01-product-backlog.md)
+- GDD: [Mechanics — Time/Day-Night System](../../../wiki/archive/gdd-v1-prototype/01-mechanics.md#time-system)

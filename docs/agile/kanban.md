@@ -1,25 +1,40 @@
 # Kanban Board — clogged
 
-**Last Updated:** 2026-08-08 | **Current Sprint:** [sprint-01](./sprint-backlogs/sprint-01.md)
+**Version:** 2.0 | **Last Updated:** 2026-12-03
+**Current cycle:** [2026-W49 documentation reset](./sprint-backlogs/2026-W49-documentation-reset.md)
 
-## 📋 Backlog
-- US-SAVE-01, US-ECON-01, US-UI-02, US-EQUIP-01 (ดู [Product Backlog](01-product-backlog.md))
+## Backlog
 
-## 🔵 In Progress
-- Unity C# Scene Bridge & GameManager Integration (`Assets/Day` ↔ `Assets/Night`)
-- US-FOOD-02 — Food shortage & starvation debuffs (Stat penalty completion)
-- US-MAP-01 — Dynamic map generation & difficulty scaling
-- US-WARN-01 — Proactive resource clogging & food warning UI
+No approved implementation work is active yet. Create the next implementation story after [US-REFAC-01](./user-stories/US-REFAC-01.md) closes.
 
-## ✅ Done
-- US-CREW-01, US-MISSION-01, US-MISSION-02, US-TIME-01, US-TIME-02, US-BASE-01, US-BASE-02, US-CLOG-01, US-WINLOSE-01
-- Phaser Prototype Core Playable Loop (TravelScene, NightScene, ResultPopup, SpeedControl)
-- Unity C# Night Defense Classes (`EnemyManager`, `EnemySpawner`, `EnemyMove&Attack`, `Turret`, `BaseHealth`)
-- [Weekly Progress Report W32](./reports/weekly/weekly-2026-W32.md)
-- [Sprint 01 Progress & System Audit Report](./report-logs/2026-08-07-sprint-01-progress-report.md)
+## Ready
 
-## Related Documents
-- [Sprint 01](./sprint-backlogs/sprint-01.md)
-- [Product Backlog](01-product-backlog.md)
-- [Report Backlog Hub](05-report-backlog.md)
+- [US-DOC-ARCH-01](./user-stories/US-DOC-ARCH-01.md) — modular architecture baseline — เอกราช
+- [US-WIKI-RNG-01](./user-stories/US-WIKI-RNG-01.md) — randomness knowledge — เอกราช
+- [US-REFAC-01](./user-stories/US-REFAC-01.md) — refactor preparation and handoff — เอกราช
 
+## In progress
+
+- None
+
+## Verification
+
+- Archive audit
+- Relative link audit
+- Architecture-to-code audit
+- Refactor first-slice review
+
+## Done
+
+- 2026-12 Agile reset design
+- Completed and unfinished legacy stories moved under `user-stories/archives/`
+
+## Archived
+
+See [Product Backlog](./01-product-backlog.md#archived-work) for completed and incomplete historical scope.
+
+## Related documents
+
+- [Sprint Planning](./02-sprint-planning.md)
+- [Product Backlog](./01-product-backlog.md)
+- [Report Backlog](./05-report-backlog.md)

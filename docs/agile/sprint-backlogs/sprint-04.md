@@ -1,8 +1,9 @@
 # Sprint 04: Test & Release — Release Build (Gold)
 
-**Goal:** ดำเนินการทดสอบอย่างครบถ้วน (Full Regression Testing), แก้ไขบั๊ก, เพิ่มประสิทธิภาพ (Performance Optimization), และจัดทำ Release Build ส่งมอบโครงการ  
-**Timeline:** 2026-10-19 → 2026-11-01 (W17–W18)  
-**Target Milestone:** [M5 — Release (Gold) (2026-11-01)](../02-sprint-planning.md#milestones-presentation--presentation-timeline)  
+**Goal:** ดำเนินการทดสอบอย่างครบถ้วน (Full Regression Testing), แก้ไขบั๊ก, เพิ่มประสิทธิภาพ (Performance Optimization), และจัดทำ Release Build ส่งมอบโครงการ
+**Timeline:** 2026-10-19 → 2026-11-01 (W17–W18)
+**Status:** Historical, superseded by the Unity V2 cycle
+**Target Milestone:** [M5 — Release (Gold) (2026-11-01)](../02-sprint-planning.md#historical-roadmap)
 
 ---
 
@@ -13,11 +14,11 @@ gantt
     title Sprint 04 Tasks (W17–W18)
     dateFormat  YYYY-MM-DD
     axisFormat  %b %d
-    
+
     section Testing & Fixing
     Full Regression Testing & QA Pass :d1, 2026-10-19, 5d
     Critical Bug Fixing & Performance Polish :d2, 2026-10-23, 4d
-    
+
     section Packaging & Release
     Build Packaging (WebGL / Executable Installers) :d3, 2026-10-27, 3d
     Final Handover Documentation & Presentation Deck :d4, 2026-10-29, 3d

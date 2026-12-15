@@ -24,7 +24,7 @@
 
 ## การตั้งค่าใน Kilo (`.kilo/kilo.jsonc`)
 
-Provider นี้ถูกตั้งค่าไว้แล้วที่ root ของโปรเจกต์ในไฟล์ [`.kilo/kilo.jsonc`](../../../.kilo/kilo.jsonc):
+Provider นี้ถูกตั้งค่าไว้แล้วที่ root ของโปรเจกต์ในไฟล์ `.kilo/kilo.jsonc`:
 
 ```jsonc
 {
@@ -75,4 +75,3 @@ Provider นี้ถูกตั้งค่าไว้แล้วที่ r
 
 - Endpoint: https://chat.naplab.uk/api/v1/
 - การสั่งงาน Unity Editor จาก AI client ทำผ่าน `unity` CLI (unity-pipeline package) — ใช้ `unity command --query <term>` เพื่อดูคำสั่งที่ Editor เปิดให้ใช้
-

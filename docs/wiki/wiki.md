@@ -1,12 +1,12 @@
 # 🌐 clogged — Knowledge Wiki
 
-**Last Updated:** 2026-11-30 | **Maintained by:** ทีม clogged
+**Last Updated:** 2026-12-14 | **Maintained by:** ทีม clogged
 
 ## 🎯 Quick Access
 - **Concept & Architecture:** [GDD Concept](../gdd/00-concept.md)
 - **Core Mechanics:** [GDD Mechanics](../gdd/01-mechanics.md)
-- **Current Sprint:** [Sprint 01](../agile/sprint-backlogs/sprint-01.md)
-- **System Design:** [Software System Design](../software/01-system-design.md)
+- **Current Cycle:** [2026-W49 Documentation Reset](../agile/sprint-backlogs/2026-W49-documentation-reset.md)
+- **System Design:** [Unity V2 Modular Architecture](../software/08-unity-modular-architecture.md)
 - **Team:** [Team Roster](../agile/team.md)
 
 ---
@@ -14,9 +14,11 @@
 ## 🧠 Knowledge Base (Wiki)
 
 ### 📚 Development
+- [Randomness in clogged](development/randomness.md) — gameplay randomness, presentation randomness, seeds, saves, and deterministic tests
+- [Randomness, Dice, Cards, and Game Design](../Randomness,%20Dice,%20Cards,%20and%20Game%20Design/README.md) — หลักการออกแบบความสุ่ม การกระจายตัว และกราฟเปรียบเทียบวิธีทอยลูกเต๋า
+- [Unity V2 Modular Architecture](../software/08-unity-modular-architecture.md) — module boundaries, public contracts, dependency direction, and refactor sequence
 - [Google Drive Resource Index](google-drive-index.md) — รวม link ทุกเอกสาร Google Drive ของโปรเจกต์ (Draft, GDD, Core Loop, Drive Folders)
 - [Unity Script Reverse Engineering](reverse-engineering/README.md) — Script map, scene/prefab call sites และความสัมพันธ์ระหว่าง `Assets` กับ `AgentScripts`
-- (ว่าง — เพิ่ม setup guide สำหรับ `prototype_resource_game/` ที่นี่ เมื่อ onboarding สมาชิกใหม่)
 
 ### 📐 Guidelines
 - [System Test Guideline](guidelines/system-test-guideline.md)

@@ -1,14 +1,9 @@
 # clogged (Unity V2) — Class Diagram
 
-<<<<<<< HEAD
-**Version:** 3.1 | **Last Updated:** 2026-10-29
+**Version:** 5.0 | **Last Updated:** 2026-12-03
 > สร้างจากโค้ดจริงใน `Unity-Projects/Assets/V2/Scripts/` — ภาพรวมระบบและ flow ดูที่ [Unity V2 System Design](04-unity-system-design.md)
-> **v3.1:** เพิ่ม flow ของ `MainMenuController`, `SceneFlow`, save/restore, `RunResultView` และ `CrystalRevealView`; แก้ model Core Item ให้เป็นกล่อง/กุญแจที่ดรอปแยกกัน
-=======
-**Version:** 4.0 | **Last Updated:** 2026-10-30
-> สร้างจากโค้ดจริงใน `Unity-Projects/Assets/V2/Scripts/` — ภาพรวมระบบและ flow ดูที่ [Unity V2 System Design](04-unity-system-design.md)
+> The target ownership model and migration dependencies are defined in [Unity V2 Modular Architecture](08-unity-modular-architecture.md).
 > **v3.0:** อัปเดตหลัง UI redesign P0–P5 — `BaseWorkPanel`/`ScoutWalkerView` ถูกลบแล้ว, เพิ่ม `SkillTriggerPanel`/`SkillFlowController`/`CharacterHandPanel`/`DispatchActionPanel`/`LogMessagePanel`/`RunLogNarrator`/`EndDayTrigger`/`RunLog`
->>>>>>> origin/Kagerou
 
 ## 1. Layer Overview
 
@@ -16,12 +11,9 @@
 flowchart TD
     subgraph UI["UI/ — แสดงผล + input"]
         SBV[StatusBarView]
-<<<<<<< HEAD
         MMC[MainMenuController]
         RRV[RunResultView]
         CRV[CrystalRevealView]
-=======
->>>>>>> origin/Kagerou
         EDT[EndDayTrigger]
         URV[UnitRosterView] --> UIV[UnitIconView]
         CHP[CharacterHandPanel]
@@ -47,14 +39,11 @@ flowchart TD
         UM[UnitManager]
         RR[RunResources]
         GZD[GatherZoneDatabase]
-<<<<<<< HEAD
         SS["SaveSystem «static»"]
         SD[SaveData]
         RB[RunBootstrap]
         SF["SceneFlow «static»"]
         RS["RunStats «static»"]
-=======
->>>>>>> origin/Kagerou
         LOG["RunLog «static»"]
         GR["GatherResolver «static»"]
         TL["TraitLibrary «static»"]
@@ -184,7 +173,6 @@ classDiagram
         +GatherZone zone
         +int apCost
         +int baseSuccessValue
-        +int coreItemChancePercent
         +LootAmount mainLoot
         +List~LootAmount~ hardSuccessBonusPool
         +AptitudeTag ZoneTag
@@ -520,16 +508,13 @@ classDiagram
         <<MonoBehaviour>>
         -TMP_Text dayText, foodText, cookingMaterialText
         -TMP_Text medicineText, materialsText, coreItemStatusText
-<<<<<<< HEAD
         -Image coreItemIcon, coreItemBIcon
         -CoreItemArt orangePair / yellowPair
-=======
         -Image coreItemIcon, foodIcon, cookingMaterialIcon
         -Image medicineIcon, materialsIcon
         -Sprite coreItemSprite, foodSprite, cookingMaterialSprite
         -Sprite medicineSprite, materialsSprite
         -bool hideResourceLabelWhenIconSet = true
->>>>>>> origin/Kagerou
         -RefreshIcons() void
         -Update() poll DayManager + RunResources
     }
@@ -610,20 +595,12 @@ classDiagram
     class MapNodeView {
         <<MonoBehaviour>>
         +MapNodeData Data
-<<<<<<< HEAD
-        -TMP_Text zoneLabel
         +static event OnAnyNodeClicked(MapNodeView)
         +Initialize(data) void
-        +SetSelected(bool) void
-        -BuildZoneLabel() void
-=======
-        +static event OnAnyNodeClicked(MapNodeView)
-        +Initialize(data) void
-        +RefreshReadout(chance, pity, threshold, config) void
+        +RefreshReadout(chance, config) void
         +SetSelected(bool) void
         -BuildCard() void
         -BuildDrops(config) void
->>>>>>> origin/Kagerou
     }
 
     class TmpOutlineUtil {
@@ -757,7 +734,6 @@ classDiagram
         +Add(kind, message) void
         +Clear() void
         +event OnEntryAdded / OnCleared
-<<<<<<< HEAD
     }
 
     class RunStatsSnapshot {
@@ -765,8 +741,6 @@ classDiagram
         +int daysPlayed / heals / cookRounds / foodCooked
         +int craftRounds / medicineCrafted / foodConsumed
         +int starvationTicks / gatherTrips / unitsLost
-=======
->>>>>>> origin/Kagerou
     }
 
     class DiceRollView {

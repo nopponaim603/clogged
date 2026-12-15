@@ -1,16 +1,13 @@
-﻿# clogged (Unity V2) — System Design
+# clogged (Unity V2) — System Design
 
-<<<<<<< HEAD
-**Version:** 3.1 | **Last Updated:** 2026-10-29
-=======
-**Version:** 4.0 | **Last Updated:** 2026-10-30
->>>>>>> origin/Kagerou
+**Version:** 5.0 | **Last Updated:** 2026-12-03
 > สร้างจากการอ่านโค้ดจริงใน `Unity-Projects/Assets/V2/` (scene `V2/Scenes/Core.unity`) — เป็น **ระบบหลักปัจจุบัน** ของเกมใน Unity
+> Current modular boundaries and the safe refactor order are defined in [Unity V2 Modular Architecture](08-unity-modular-architecture.md). Use that document before changing runtime structure.
 > เอกสาร [01](01-system-design.md) / [02](02-class-diagram.md) / [03](03-class-design.md) อธิบาย Web Prototype (Phaser) ซึ่งเป็นระยะที่ 1 — เก็บไว้เป็นข้อมูลอ้างอิง
 
 ## 0. สรุปเกม V2 ในหนึ่งย่อหน้า
 
-ผู้เล่นมี **ยูนิตคงที่ 4 ตัว** (Ann, Boon, Cia, Dan) และต้องหา **Core Item** ให้ได้ภายใน **7 วัน** ในแต่ละวัน ยูนิตใช้ **AP (3/วัน)** ไปทำ 2 อย่าง: **ส่งออกสำรวจ (Send-to-Gather)** ไปยังถ้ำบนแมป (Easy/Normal/Hard) ซึ่งตัดสินผลด้วย **ทอย D100 แบบ roll-under** หรือ **ทำงานในฐาน (Base Work)** — ทำอาหาร / รักษา / Workshop ทำยา เมื่อกด **End Day** ทุกคนที่อยู่ในฐานต้องกินอาหารคนละ 1 ใครไม่ได้กินจะสะสม **Starvation stack** (+1 AP cost ต่อ stack, ครบ 3 = หายตัว) Core Item มี 2 ชิ้น (A = ชิ้นใช้ escape, B = กุญแจ) ดรอป**อิสระจากกัน ไม่มีลำดับ** โดยทอยเฉพาะทริปที่ออกมาเป็น **Hard Success** ตาม `coreItemChancePercent` ของโซน (Easy 0% · Normal 5% · Hard 15%) — ได้ครบทั้ง 2 = ชนะทันที
+ผู้เล่นมี **ยูนิตคงที่ 4 ตัว** (Ann, Boon, Cia, Dan) และต้องหา **Core Item** ให้ได้ภายใน **7 วัน** ในแต่ละวัน ยูนิตใช้ **AP (3/วัน)** ไปทำ 2 อย่าง: **ส่งออกสำรวจ (Send-to-Gather)** ไปยังถ้ำ Easy/Normal/Hard ซึ่งตัดสินผลด้วย **ทอย D100 แบบ roll-under** หรือ **ทำงานในฐาน (Base Work)** — ทำอาหาร / รักษา / Workshop ทำยา เมื่อกด **End Day** ทุกคนที่อยู่ในฐานต้องกินอาหารคนละ 1 ใครไม่ได้กินจะสะสม **Starvation stack** (+1 AP cost ต่อ stack, ครบ 3 = หายตัว) Core Item มี 2 ชิ้น (BOX และ KEY) Normal Hard Success ให้ KEY, Hard Hard Success ให้ BOX, และ natural 1 เมื่อ SV อย่างน้อย 80 ให้ชิ้นที่ยังขาด — ได้ครบทั้ง 2 = ชนะทันที
 
 ## 1. Project Structure
 
@@ -27,13 +24,8 @@ Unity-Projects/Assets/V2/
 └── Scripts/
     ├── BaseWorkType.cs          (enum Cooking/Healing/Workshop)
     ├── BaseWorkResult.cs        (ผลของงานในฐาน 1 ครั้ง)
-<<<<<<< HEAD
-    ├── CoreItemKind.cs          (enum A/B — box/key)
-    ├── DiceRollView.cs          (stub ว่าง — สำรองไว้ทำ animation ทอยเต๋า)
-=======
     ├── CoreItemKind.cs          (enum A/B — Core Item 2 ชิ้น)
     ├── DiceRollView.cs          (popup ทอย D100 สองลูก + แถบ Hard/Regular/Fail/Fumble)
->>>>>>> origin/Kagerou
     ├── Entities/               ← ข้อมูลล้วน ไม่ใช่ MonoBehaviour
     │   ├── UnitCharacter.cs     (UnitState, ZoneAptitude, UnitTalent, UnitTrait, UnitCharacter)
     │   ├── GatherZoneData.cs    (GatherZone, LootAmount, GatherZoneConfig)
@@ -83,18 +75,16 @@ Unity-Projects/Assets/V2/
 
 ### 2.1 Scene ของ V2
 
-<<<<<<< HEAD
-V2 ใช้ 2 scenes: `MainMenu.unity` และ `Core.unity`. `SceneFlow` เป็นเจ้าของการเปลี่ยน scene; gameplay ภายใน Core ใช้ state และ overlays แทนการเปลี่ยน scene ทุกวัน
-=======
-V2 มี **scene เดียว** คือ `Core.unity` ไม่มีการโหลด scene (`SceneManager`) ระหว่างเล่น — การเปลี่ยน "ช่วง" ของเกมเกิดขึ้นใน scene เดียวผ่านการคลิกที่ DayFrame (= จบวัน) และ panel ต่างๆ
->>>>>>> origin/Kagerou
+V2 มี 3 flow scenes: `MainMenu.unity`, `Tutorial.unity`, และ `Core.unity` โดย `SceneFlow` โหลด scene ผ่าน `SceneManager` เมื่อเริ่มรัน ต่อจากเซฟ เข้าบทสอน และกลับเมนู. การเล่นหนึ่งรันของ `Core.unity` ยังเป็น scene เดียว.
 
 ```mermaid
 flowchart LR
-    Menu["MainMenu.unity<br/>Start / Continue / Options / Exit"]
-    Menu -->|"NewGame"| Core["Core.unity<br/>RunBootstrap + gameplay"]
-    Menu -->|"Continue: restore checkpoint"| Core
-    Core -->|"Win / Lose"| Result["RunResultView<br/>New Game / Try Again / Main Menu"]
+    Menu["MainMenu.unity"] -->|New / Continue| Core["Core.unity"]
+    Menu -->|Help tutorial| Tutorial["Tutorial.unity"]
+    Tutorial -->|Start game| Core
+    Core -->|OnRunEnded| Result["RunResultView"]
+    Result -->|Retry / Menu| Menu
+    Core -->|Main menu| Menu
     Core -->|"ครบ box + key"| Reveal["CrystalRevealView<br/>dismiss by click"]
 ```
 
@@ -158,7 +148,7 @@ stateDiagram-v2
 
 โฟลเดอร์ `Assets/Day/` และ `Assets/Night/` เป็นระบบ Unity รุ่นก่อน (ส.ค. 2026): `ShipDay.unity` ↔ `Night.unity` สลับกันด้วย `GameManager.GoToNight()` / `GoToShip()` และฉากป้องกันฐานกลางคืน (`NightGameManager`, `WaveManager`, `Turret`) **V2 ไม่ได้ใช้โค้ดเหล่านี้** — ไม่มีระบบกลางคืนใน V2
 
-`ProjectSettings/EditorBuildSettings.asset` มี `V2/Scenes/MainMenu.unity` และ `V2/Scenes/Core.unity` อยู่ก่อน scenes legacy (`ShipDay`, `Night`, `NPCtest`); scene legacy ไม่ใช่ส่วนหนึ่งของ flow V2
+`ProjectSettings/EditorBuildSettings.asset` includes the current V2 `MainMenu`, `Core`, and `Tutorial` scenes.
 
 ## 3. Subsystem Breakdown
 
@@ -206,12 +196,8 @@ stateDiagram-v2
 | Cooking Material | 2 | Easy, bonus | Cooking (1/รอบ) |
 | Medicine | 1 | Normal, Workshop, bonus | Healing (ถ้ามี) |
 | Materials | 0 | Hard, bonus | Workshop (2/รอบ) |
-<<<<<<< HEAD
-| Core Item A (กล่อง) / B (กุญแจ) | false / false | Hard Success: roll แยกต่อชิ้นที่ยังไม่มี ตาม `coreItemChancePercent` ของโซน | ได้ครบแล้วชนะ; ไม่บังคับลำดับ |
+| Core Item A (กล่อง) / B (กุญแจ) | false / false | Hard Success: Normal ให้กุญแจ, Hard ให้กล่อง (การันตี ไม่ทอยเพิ่ม); Jackpot (ทอยได้ 1 และ SV ≥ 80) ให้ชิ้นที่ยังขาด | ได้ครบแล้วชนะ; ไม่บังคับลำดับ |
 | CoreItemVariant | Orange / Yellow | สุ่มครั้งเดียวเมื่อเริ่ม run; save คงคู่สีเดิม | เลือก sprite กล่อง/กุญแจ/crystal ให้เข้าคู่ |
-=======
-| Core Item A / Core Item B | false / false | Hard Success + `coreItemChancePercent` ของโซน | ชนะเมื่อมีครบทั้ง 2 |
->>>>>>> origin/Kagerou
 
 ทุกค่า clamp ไม่ให้ติดลบ, `TryConsumeItem` ไม่หักถ้าไม่พอ
 
@@ -231,11 +217,13 @@ stateDiagram-v2
 | Tier | เงื่อนไข | ผล (`GatherDispatchController.ApplyOutcome`) |
 |---|---|---|
 | Fumble | SV < 50: ทอย 96–100 · SV ≥ 50: ทอย 100 | ไม่ได้ของ; **ยูนิตทุกคนที่ไป Hurt + ได้ trait เสียคนละ 1** (ไม่มีใครตายจากการทอย) |
-| Hard Success | ทอย ≤ ⌊SV/3⌋ | main loot เต็ม + bonus 1 อย่าง; trait ดี 50%; ความคืบหน้า Core Item |
+| Hard Success | implementation ปัจจุบัน: ทอย ≤ ⌊SV/3⌋ | main loot เต็ม + bonus 1 อย่าง; trait ดี 50%; ความคืบหน้า Core Item |
 | Regular | ทอย ≤ SV | main loot เต็ม |
 | Failure | ทอย > SV | main loot ครึ่ง (ปัดลง — Normal ได้ 0); สุ่ม 1 คน **Hurt**; trait เสีย 50% |
 
 `TraitLibrary.CreateRandom` เลือกชื่อ trait ที่ยูนิตยังไม่มีก่อน ชื่อเป็น flavor ล้วน ผลจริงคือ ±10 ตาม polarity
+
+> GDD ปัจจุบันกำหนด Hard Success ที่ `floor(SV / 2)`. ค่า `/3` ด้านบนบันทึก implementation ปัจจุบันเพื่อคุม behavior ระหว่าง refactor. แยกการแก้กฎนี้เป็น feature task ไม่รวมใน structural refactor.
 
 ### GatherDispatchController — ส่งสำรวจ
 `CanDispatch(zone, units, out reason)` ตรวจ 1–2 คน, `CanBeSentGathering`, AP พอ และ **Sword พอ** (1 ต่อคน) → `Dispatch()` หัก AP **เต็มจำนวนต่อคน** (ไปคู่ไม่หาร), `TrySpendSword()` ต่อคน, ตั้ง `Away` → ทอย → ใช้ผล → คนที่ยัง `Away` กลับเป็น `Idle`/`Resting` → ยิง `OnGatherResolved` และคืน `GatherDispatchResult`
@@ -247,13 +235,8 @@ stateDiagram-v2
 
 | งาน | ต้นทุนต่อรอบ | ผลต่อรอบ | หมายเหตุ |
 |---|---|---|---|
-<<<<<<< HEAD
-| Cooking | 1 AP + 1 Cooking Material | +1 Food (+2 ถ้ามี aptitude Cooking) | เลือกจำนวนรอบได้, หยุดเองเมื่อ AP/วัตถุดิบหมด |
-| Healing | ผู้เล่นเลือก 1 AP + 1 Medicine หรือ 2 AP โดยไม่ใช้ยา | ผู้ป่วย `Hurt → Idle` | รักษาตัวเองไม่ได้ |
-=======
 | Cooking | 1 AP + 1 Cooking Material | +1 Food (**+2** ถ้ามี talent Cooking) | เลือกจำนวนรอบได้, หยุดเองเมื่อ AP/วัตถุดิบหมด |
-| Healing | 1 AP + 1 Medicine **หรือ** 2 AP ถ้าไม่มียา | ผู้ป่วย `Hurt → Idle` | ใช้ยาอัตโนมัติถ้ามี, รักษาตัวเองไม่ได้ |
->>>>>>> origin/Kagerou
+| Healing | 1 AP + 1 Medicine หรือ 2 AP โดยไม่ใช้ยา (ผู้เล่นสลับโหมดได้) | ผู้ป่วย `Hurt → Idle` | รักษาตัวเองไม่ได้ |
 | Workshop | 1 AP + 2 Materials | +1 Medicine | เลือกจำนวนรอบได้ |
 
 มี helper (`GetMaxCookRounds`, `GetHealPlan`, `GetMaxWorkshopRounds`, …) ให้ UI ใช้แสดง preview โดยไม่ต้องรู้ตัวเลขเอง
@@ -272,11 +255,7 @@ stateDiagram-v2
 
 | Class | อัปเดตแบบ | หน้าที่ |
 |---|---|---|
-<<<<<<< HEAD
-| `StatusBarView` | poll ทุกเฟรม | `DayFrame` (วัน/เส้นตาย), `TopBar` (Food/Medicine/CookingMaterial/Materials), `CoreItemGroup` (BOX/KEY และภาพตามคู่สี/สถานะ); เตือนเมื่อ Food < จำนวนคนที่ต้องกินคืนนี้ |
-=======
 | `StatusBarView` | poll ทุกเฟรม | `DayFrame` (DAY + day/deadline + จำนวนวันเหลือ), `TopBar` (Food/Medicine/CookingMaterial/Materials), `CoreItemGroup` (ข้อความ "Core Item" + สถานะ Locked/Unlocked/Obtained และ tint ไอค่อนในกรอบ); เตือนสีแดงถ้า Food < จำนวนคนที่ต้องกินคืนนี้ |
->>>>>>> origin/Kagerou
 | `UnitRosterView` + `UnitIconView` | poll ทุกเฟรม | การ์ดยูนิตแบบการ์ด (กรอบสีประจำตัว: แดง/เหลือง/เขียว/น้ำเงิน): ชื่อ, AP, สถานะ, Hungry ×n, จางเมื่อใช้งานไม่ได้ — **การ์ดเป็นตัวเลือกยูนิตด้วยการคลิก** (สูงสุด 2 ใบ, การ์ดที่เลือกได้กรอบหนาขึ้น + ขยายเล็กน้อย) |
 | `GatherDispatchPanel` | event `OnTripResolved`, `OnDayStarted`, `UnitRosterView.OnSelectionChanged`, `GatherMapController.OnSelectionChanged`, `SkillFlowController.StateChanged` | อ่านยูนิตที่เลือกจาก `UnitRosterView`; แสดง/ซ่อน `DispatchActionPanel` ตามการเลือก; ข้อมูลถ้ำที่เลือก + คำเตือน ไปที่ `RunLog`/`WarningView` (ไม่มี `MessageUi` แล้ว); trait ที่ได้จากทริปถูก log เพิ่มเอง |
 | `SkillTriggerPanel` | event จากปุ่ม (คลิกซ้าย/ขวา) | view อย่างเดียว: `SetCookCount` / `SetCraftCount` / `SetArmed` / `SetHealAvailable` / `SetHealMode` — ไม่มี state |
@@ -289,8 +268,6 @@ stateDiagram-v2
 | `WarningView` | event (เรียกจาก `GatherDispatchPanel` / `SkillFlowController`) | แบนเนอร์เตือนในเกม: คิวข้อความ, สีตัวอักษรจาก `UiPalette.For(LogKind)` ตารางเดียวกับ log (outline ไม่มีแล้ว), fade in → hold 2.5s → fade out + แผงหลังดำ (`WarningBackdrop`) |
 | `ButtonVisual` | — | เตรียมปุ่มให้สลับระหว่างข้อความกับ sprite icon (`mode` = Label/Icon) |
 | `MapNodeView` | — | วงกลมสีตาม zone + `ZoneLabel` (TMP, สร้างตอน runtime) แสดงชื่อโซน/AP กลางวง, ยิง `OnAnyNodeClicked` (คลิกซ้ำ = ยกเลิกการเลือก) |
-<<<<<<< HEAD
-=======
 | `AudioDirector` | `Awake` (สร้างเองครั้งเดียว) | ทางออกเสียงเดียวของเกม: `AudioSource` 2 ตัว (Music loop / SFX `PlayOneShot`) route เข้า `GameMixer`, `DontDestroyOnLoad` เพื่อให้เพลงรันต่อข้ามฉาก |
 | `GameAudioLibrary` | — | `ScriptableObject` รวมคลิปทั้งหมด (Title / BGM 1–5 / Success / Fail / Win ×2 / Game Over / Click 2 แบบ) + mixer — อยู่ใน `Assets/V2/Resources/` เพราะ `AudioDirector` สร้างตัวเองในโค้ด ไม่มีอะไรมา serialize อ้างอิง |
 | `UiClickSound` + `UiClickKind` | `onClick` | ติดเสียงคลิกให้ปุ่ม: `UiFactory.CreateButton` ติด `Plain` อัตโนมัติ, ปุ่มที่ทำงานจริงเรียก `MarkPlayable()`; ปุ่มที่สร้างมือ (HudTopBar, DiceRollView) ติดเอง — `UiClickSound.Play()` ใช้กับการ์ดยูนิตและสไลเดอร์ (throttle 0.1s) |
@@ -339,7 +316,6 @@ flowchart LR
 **Import setting ที่ต่างกันโดยตั้งใจ:** BGM + `Title_Screen` เป็น **Streaming** (quality 0.7) เพราะไฟล์ยาว ~1.4 MB; `Success` / `Fail` / `Win ×2` / `Game_Over` / คลิก 5 ตัว เป็น **DecompressOnLoad + preload + mono** เพื่อให้ one-shot แรกไม่มี disk hitch; `Heal` (8.04s) เป็น **CompressedInMemory** เพราะหาง reverb ยาว
 
 **ระดับเสียง:** `MasterVolume` / `MusicVolume` / `SfxVolume` เป็น exposed parameter ของ `GameMixer`; linear 0–1 แปลงเป็น dB (`20·log10(v)`, 0 → −80 dB) โดย `AudioDirector.ApplyVolumes()` — ตั้งได้จากหน้า Options ทั้งในเมนูและในเกม
->>>>>>> origin/Kagerou
 
 ## 4. Data Flow
 
@@ -471,20 +447,29 @@ sequenceDiagram
 | `UnitRosterView.OnSelectionChanged()` | คลิกเลือก/ยกเลิกการ์ดยูนิต | `GatherDispatchPanel` |
 | `UnitRosterView.OnSelectionRejected(reason)` | คลิกการ์ดที่เลือกไม่ได้ / เกิน 2 คน | `GatherDispatchPanel` (ส่งต่อให้ `WarningView`) |
 
-## 6. Known Gaps / Technical Debt (อัปเดต 2026-10-29)
+## 6. Known gaps and refactor constraints
+
+- `RunResources`, `UnitManager`, and controllers still expose scene-owned mutable state through static `Instance` access.
+- `GatherDispatchController` mixes gameplay randomness, outcome application, statistics, events, and immediate outcome checks.
+- `BaseWorkController` mixes preview, mutation, statistics, audio, and completion events.
+- `SkillFlowController` is a presentation component but owns domain-relevant pending action data.
+- Gameplay randomness and presentation randomness both use `UnityEngine.Random`.
+- `SaveSystem` reads several live singletons. A save DTO and one completed restore boundary are needed before state ownership moves.
+- `Away` exists in the unit state model, but gather resolution currently completes in the same frame.
+- The current Hard Success threshold differs from the GDD (`SV / 3` in code and `SV / 2` in the GDD).
+- Unity class and script GUID compatibility must remain stable until scene and prefab migration has direct verification.
+
+Use [Unity V2 Modular Architecture](08-unity-modular-architecture.md) for the approved service boundaries, command shapes, and first refactor slice.
+
+### รายละเอียดที่คงไว้จากรอบ 2026-10-29
 
 - **UI ให้อาหาร (`StarvationController`) ยังไม่มี control ที่เรียกใช้** — controller ลด stack ได้ แต่ยังไม่พบ UI invocation
-- **ไม่มี `TripInProgress` / เวลาเดินทางแล้ว** — `ConfirmTrip` resolve ในเฟรมเดียว จึงไม่ต้องล็อก UI ระหว่างทริปอีก
-- **สถานะ `Away` เป็นของยุคเก่า** — `Dispatch()` resolve ทันที ยูนิตไม่เคยค้างเป็น `Away` ข้ามเฟรม; เงื่อนไข "ข้าม Away" ใน `DayManager`/`StatusBarView` จึงยังไม่ทำงานจริง
 - `GatherUI` (เดิมชื่อ `TestDispatch`) เป็นที่อยู่ของ `GatherDispatchPanel` — ชื่อ object ยังเป็น legacy footprint
-<<<<<<< HEAD
-- `DiceRollView` เป็น stub — ผลทอยแสดงเป็นข้อความใน log โดยไม่มี animation
-=======
 - `DiceRollView` ต่อเข้า flow แล้ว (รอบ 5): สร้างเองผ่าน `EnsureExists()` มี canvas ของตัวเอง (`sortingOrder = 500`) และแสดงผลหลัง `ConfirmTrip` — ดู §8.9 ของ [UI layout](07-unity-v2-ui-layout-redesign.md)
->>>>>>> origin/Kagerou
 - `SkillTriggerPanel` มี `Count` บนปุ่ม Heal ที่ไม่ถูกใช้ (โครงสร้างมาจาก prefab ร่วม) — ลบได้ถ้าต้องการ
 - Aptitude `Speed/Endurance/Gathering/Combat` ยังไม่มีผลต่อกลไกใด
 - save เป็น checkpoint หลัง End Day เท่านั้น; ไม่มี autosave ระหว่างกิจกรรมในวัน
+
 
 ## Related Documents
 - [Unity V2 Class Diagram](05-unity-class-diagram.md)

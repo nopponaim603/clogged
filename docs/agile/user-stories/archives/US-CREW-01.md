@@ -1,7 +1,7 @@
 # User Story: US-CREW-01 - Hire & Manage Crew
 
 **Status:** ✅ Done (in prototype)
-**Epic:** [Product Backlog](../01-product-backlog.md)
+**Epic:** [Product Backlog](../../01-product-backlog.md)
 **Owner:** TBD
 
 ---
@@ -29,6 +29,6 @@
 ---
 
 ## 🔗 Related Files
-- Backlog: [Product Backlog](../01-product-backlog.md)
+- Backlog: [Product Backlog](../../01-product-backlog.md)
 - GDD: [Mechanics — Crew System](../../../wiki/archive/gdd-v1-prototype/01-mechanics.md#crew-system)
-- Software: [System Design — CrewManager](../../software/01-system-design.md)
+- Software: [System Design — CrewManager](../../../software/01-system-design.md)

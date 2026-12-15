@@ -2,6 +2,7 @@
 
 **Goal:** พิสูจน์ว่า core loop "สนุก" ด้วย grayblock — เล่นจบ 1 ด่านได้ตั้งแต่วางแผนถึงจบวัน
 **Timeline:** 2026-07-13 → 2026-08-09 (W3–W6)
+**Status:** Closed, historical. Completed stories were archived on 2026-12-03.
 > Core loop ส่วนใหญ่ถูกสร้างไว้แล้วในโค้ดทดลองก่อนเปิด sprint นี้ (ดู [System Design](../../software/01-system-design.md)) — sprint นี้เน้นปิดช่องว่างที่เหลือ + decision gate ไม่ใช่สร้างใหม่ทั้งหมด
 
 ## 📅 Internal Timeline
@@ -29,11 +30,11 @@ gantt
 | [US-CREW-01](../user-stories/archives/US-CREW-01.md) | Hire & manage crew | ทั้งทีม | M | 🟢 Done |
 | [US-MISSION-01](../user-stories/archives/US-MISSION-01.md) | Gather/search/hunt missions | ไอซ์ | L | 🟢 Done |
 | [US-TIME-01](../user-stories/archives/US-TIME-01.md) | Day/night cycle | ไอซ์ | M | 🟢 Done |
-| [US-TIME-02](../user-stories/US-TIME-02.md) | Day cycle bug fix & clean state reset | ไอซ์ | S | 🟢 Done |
-| [US-MISSION-02](../user-stories/US-MISSION-02.md) | Collaborative multi-crew mission system | ไอซ์ | L | 🟢 Done |
-| [US-BASE-02](../user-stories/US-BASE-02.md) | Night phase base defense & monster scaling | อั้น/ปาร์ค/ไอซ์ | M | 🟢 Done |
-| [US-FOOD-02](../user-stories/US-FOOD-02.md) | Food shortage starvation debuffs & health decay | ไอซ์ | M | 🟡 In Progress |
-| [US-MAP-01](../user-stories/US-MAP-01.md) | Dynamic map generation & difficulty scaling | ปาร์ค | M | 🟡 In Progress |
+| [US-TIME-02](../user-stories/archives/US-TIME-02.md) | Day cycle bug fix & clean state reset | ไอซ์ | S | 🟢 Done |
+| [US-MISSION-02](../user-stories/archives/US-MISSION-02.md) | Collaborative multi-crew mission system | ไอซ์ | L | 🟢 Done |
+| [US-BASE-02](../user-stories/archives/US-BASE-02.md) | Night phase base defense & monster scaling | อั้น/ปาร์ค/ไอซ์ | M | 🟢 Done |
+| [US-FOOD-02](../user-stories/archives/US-FOOD-02.md) | Food shortage starvation debuffs & health decay | ไอซ์ | M | 🟡 In Progress |
+| [US-MAP-01](../user-stories/archives/US-MAP-01.md) | Dynamic map generation & difficulty scaling | ปาร์ค | M | 🟡 In Progress |
 | US-CLOG-01 | Unused resources decay each day | เอก | S | 🟢 Done |
 | US-WINLOSE-01 | Win/lose conditions | เอก | S | 🟢 Done |
 | US-WARN-01 | เตือนผู้เล่นก่อนจบวันถ้าทรัพยากรจะตัน/ขาด | อั้น | S | 🟡 In Progress |

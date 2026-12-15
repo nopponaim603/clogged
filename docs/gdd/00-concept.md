@@ -1,4 +1,4 @@
-﻿# clogged — Game Concept
+# clogged — Game Concept
 
 **Version:** 2.0 (Unity V2) | **Last Updated:** 2026-11-25 | **Owner:** ทีม clogged
 > อ้างอิงจากระบบที่ทำงานจริงใน `Unity-Projects/Assets/V2/` (scene `Core.unity`) — GDD v1.0 ของ Web Prototype (Phaser) เก็บไว้ที่ [wiki/archive/gdd-v1-prototype](../wiki/archive/gdd-v1-prototype/README.md)

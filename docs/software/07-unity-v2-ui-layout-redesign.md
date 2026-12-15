@@ -3,7 +3,8 @@
 **Version:** 0.24 | **Last Updated:** 2026-10-29 | **Status:** P0–P5 และ UI polish §7.11–§7.23 ลงใน `Assets/V2`; verification 52 checks ตามรายงาน 2026-10-28 (ไม่ได้รันซ้ำในรอบอัปเดตเอกสารนี้)
 **ที่มา:** แบบร่างกระดาษ 3 โซน + คำอธิบายผู้พัฒนา (2026-10-27)
 > เอกสารนี้เก็บทั้งที่มาของ layout, implementation decisions และผลตรวจจากงาน UI; สถานะที่อ้างในเอกสารยืนยันจากไฟล์ใน `Assets/V2` และรายงานทดสอบตามวันที่กำกับ
-> ประกอบ: [Unity V2 System Design](04-unity-system-design.md) · [Core Scene Hierarchy](06-unity-core-scene-hierarchy.md) · [V2 Task Overview](../agile/user-stories/V2-TASK-OVERVIEW.md) · [GDD Mechanics](../gdd/01-mechanics.md)
+> Current UI responsibilities and the command boundary are defined in [Unity V2 Modular Architecture](08-unity-modular-architecture.md). This file remains the visual layout specification.
+> ประกอบ: [Unity V2 System Design](04-unity-system-design.md) · [Core Scene Hierarchy](06-unity-core-scene-hierarchy.md) · [V2 Task Overview](../agile/user-stories/archives/V2-TASK-OVERVIEW.md) · [GDD Mechanics](../gdd/01-mechanics.md)
 
 ## Implementation Snapshot (2026-10-29)
 
@@ -169,7 +170,7 @@
 | จำนวนที่เลือกได้ | dispatch = **2** · skill = **1 ใบ** |
 | **เงื่อนไขเลือกได้ขึ้นกับโหมด** | **Dispatch / Skill ใช้กฎเดียวกัน: `CanBeDispatched` (`state == Idle`)** — ต่างกันแค่จำนวนที่เลือกได้ · **unit ที่ "busy" (ออกสำรวจแล้ววันนี้) จึงยังเลือกทำสกิลได้ถ้ามี AP เหลือ** · **HealTarget:** เฉพาะ `UnitState.Hurt` (โหมดที่ 3 เกิดหลังกด Heal) — เหตุผลที่เปลี่ยนจากเดิมดู §7.8 |
 | แสดงสถานะ Busy | การ์ดที่ `HasGatheredToday == true` ติดป้าย "ออกสำรวจแล้ววันนี้" (สีต่างจากปกติ) แม้ยังมี AP |
-| ปุ่มให้อาหาร | คงไว้ตาม [US-V2-UI-01](../agile/user-stories/US-V2-UI-01.md) U1 (ไม่กระทบสเปกนี้) |
+| ปุ่มให้อาหาร | คงไว้ตาม [US-V2-UI-01](../agile/user-stories/archives/US-V2-UI-01.md) U1 (ไม่กระทบสเปกนี้) |
 | ของเดิมที่ใช้ต่อ | `UnitRosterView` / `UnitIconView` (การ์ด 195×265 — ปรับขนาดเป็นไพ่) |
 
 ### 4.6 `DispatchActionPanel` — ปุ่มยืนยัน (ล่างขวา)
@@ -256,7 +257,7 @@
 | End Day | กดได้ทุกเมื่อ ไม่ผูกกับทริป — รีเซ็ต `HasGatheredToday`, คืน AP, ปลด `Resting` |
 | `TripInProgress` | **ไม่มีแล้ว** — ลบออกจาก `GatherMapController` และ UI ทั้งหมด |
 
-> **ต้องประสานกับกลุ่ม 2 (contract C3):** `GatherMapController.ConfirmTrip` ต้องเรียก `Dispatch()` แล้วยิง `OnTripResolved` ทันที (ไม่ผ่าน `ScoutWalkerView`) · `ScoutIcon` บน `MapPanel` และ `ScoutWalkerView` ไม่มีบทบาทแล้ว (ลบตอน P5) · ต้องอัปเดต C3 ใน [V2 Task Overview](../agile/user-stories/V2-TASK-OVERVIEW.md)
+> **ต้องประสานกับกลุ่ม 2 (contract C3):** `GatherMapController.ConfirmTrip` ต้องเรียก `Dispatch()` แล้วยิง `OnTripResolved` ทันที (ไม่ผ่าน `ScoutWalkerView`) · `ScoutIcon` บน `MapPanel` และ `ScoutWalkerView` ไม่มีบทบาทแล้ว (ลบตอน P5) · ต้องอัปเดต C3 ใน [V2 Task Overview](../agile/user-stories/archives/V2-TASK-OVERVIEW.md)
 
 ---
 
@@ -981,7 +982,7 @@ LogMessagePanel : MonoBehaviour   // (P2) subscribe RunLog.OnEntryAdded, render,
 
 ไม่มี — ทุกข้อปิดแล้ว (2026-10-27)
 
-> **หมายเหตุสำคัญ:** เอกสาร sprint/contract เวอร์ชันก่อน (C3, `TripInProgress`, `ScoutWalkerView`) อ้างระบบ **time-unit** ที่เลิกใช้แล้ว — ปัจจุบันใช้ **AP** และ **ไม่มีเวลาเดินทาง/ฐานบน map** ต้องอัปเดต [V2 Task Overview](../agile/user-stories/V2-TASK-OVERVIEW.md) §3 C3 ด้วย
+> **หมายเหตุสำคัญ:** เอกสาร sprint/contract เวอร์ชันก่อน (C3, `TripInProgress`, `ScoutWalkerView`) อ้างระบบ **time-unit** ที่เลิกใช้แล้ว — ปัจจุบันใช้ **AP** และ **ไม่มีเวลาเดินทาง/ฐานบน map** ต้องอัปเดต [V2 Task Overview](../agile/user-stories/archives/V2-TASK-OVERVIEW.md) §3 C3 ด้วย
 
 ---
 
@@ -1030,8 +1031,8 @@ LogMessagePanel : MonoBehaviour   // (P2) subscribe RunLog.OnEntryAdded, render,
 - [Unity V2 System Design](04-unity-system-design.md)
 - [Unity V2 Class Diagram](05-unity-class-diagram.md)
 - [Core Scene Hierarchy](06-unity-core-scene-hierarchy.md)
-- [V2 Task Overview](../agile/user-stories/V2-TASK-OVERVIEW.md)
-- [US-V2-UI-01 UI หลัก](../agile/user-stories/US-V2-UI-01.md) · [US-V2-FACTORY-01 โรงงาน](../agile/user-stories/US-V2-FACTORY-01.md)
+- [V2 Task Overview](../agile/user-stories/archives/V2-TASK-OVERVIEW.md)
+- [US-V2-UI-01 UI หลัก](../agile/user-stories/archives/US-V2-UI-01.md) · [US-V2-FACTORY-01 โรงงาน](../agile/user-stories/archives/US-V2-FACTORY-01.md)
 - [GDD §5 Base Work](../gdd/01-mechanics.md) · [Art Direction §4 Layout](../gdd/03-art-direction.md)
 
 ---
