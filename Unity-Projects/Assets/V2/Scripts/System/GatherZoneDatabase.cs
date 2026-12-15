@@ -46,10 +46,6 @@ public class GatherZoneDatabase : MonoBehaviour
             zone = GatherZone.Normal,
             apCost = 2,
             baseSuccessValue = 55,
-<<<<<<< HEAD
-            coreItemChancePercent = 33,
-=======
->>>>>>> origin/Kagerou
             mainLoot = new LootAmount { type = InventoryItemType.Medicine, amount = 1 },
             hardSuccessBonusPool = new List<LootAmount>
             {
@@ -62,10 +58,6 @@ public class GatherZoneDatabase : MonoBehaviour
             zone = GatherZone.Hard,
             apCost = 3,
             baseSuccessValue = 30,
-<<<<<<< HEAD
-            coreItemChancePercent = 50,
-=======
->>>>>>> origin/Kagerou
             mainLoot = new LootAmount { type = InventoryItemType.Materials, amount = 2 },
             hardSuccessBonusPool = new List<LootAmount>
             {
