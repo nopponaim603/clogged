@@ -1,5 +1,18 @@
 # Documentation Changelog — clogged
 
+## 2026-12-22 (d100 and Roll Under validation)
+
+- Added [d100 and Roll Under](./Randomness,%20Dice,%20Cards,%20and%20Game%20Design/d100_and_Roll_Under/d100_dice_mechanics_guide.md) to the randomness documentation index.
+- Fixed the chart reference to use the `Images/` folder and added document version/navigation metadata.
+- Clarified that Bonus/Penalty Dice candidates convert `00 + 0` to 100 before selecting the final result.
+
+## 2026-12-22 (Drop vs Multiple Rolls distribution merge)
+
+- Merged the full 2d6 Drop and Multiple Rolls distributions, probability tables, and new charts into [Comparison_Drop_vs_MultipleRolls.md](./Randomness,%20Dice,%20Cards,%20and%20Game%20Design/Drop_vs_MultipleRolls/Comparison_Drop_vs_MultipleRolls.md).
+- Clarified that comparisons by step do not necessarily use the same total number of dice and replaced absolute efficiency claims with configuration-specific conclusions.
+- Bumped the comparison document to version 1.1.
+- Archived the merged source document under `Drop_vs_MultipleRolls/archives/` and organized all related charts under `Drop_vs_MultipleRolls/Images/`.
+
 ## 2026-12-14 (Randomness research documentation)
 
 - Added an entry page for [Randomness, Dice, Cards, and Game Design](./Randomness,%20Dice,%20Cards,%20and%20Game%20Design/README.md).
