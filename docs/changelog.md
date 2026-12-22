@@ -4,6 +4,7 @@
 
 - Added [Core Dice Rules](./Randomness,%20Dice,%20Cards,%20and%20Game%20Design/Core_Dice_Rules.md) as the binding rule for gameplay rolls: d100 uses a tens die and a units die, advantage and disadvantage use Drop on the tens die (Bonus/Penalty Die, net cap of 2), and Multiple Rolls are not allowed.
 - Defined the roll process step by step and listed the implementation gaps in `GatherResolver` and `DiceRollView`.
+- Added the [Core Dice Rules handoff](./agile/handoffs/2026-12-22-core-dice-rules-handoff.md) listing the systems to update, implementation slices S1–S4, acceptance checks, and open design questions.
 - Linked the rule from the randomness README and [GDD §4.4](./gdd/01-mechanics.md#44-การทอย-1d100-roll-under-และระดับผล).
 
 ## 2026-12-22 (d100 and Roll Under validation)
